@@ -5,6 +5,7 @@ import TabBar from './components/TabBar.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import Skeleton from './components/Skeleton.jsx'
 import Lume from './components/Lume.jsx'
+import AvisoPC from './components/AvisoPC.jsx'
 import Login from './pages/Login.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Extrato from './pages/Extrato.jsx'
@@ -59,6 +60,7 @@ export default function App() {
     return () => removeEventListener('pointerdown', toque)
   }, [])
   return (
+    <AvisoPC>
     <div className="app">
       <Routes>
         <Route path="/login" element={logged ? <Navigate to="/" replace /> : <Login />} />
@@ -75,5 +77,6 @@ export default function App() {
         <Route path="*" element={<NaoEncontrado />} />
       </Routes>
     </div>
+    </AvisoPC>
   )
 }
