@@ -156,7 +156,7 @@ E se você chacoalhar o celular, as moedas chacoalham junto.
 
 <img src="public/capi/cartao.webp" align="right" width="130" />
 
-**A Lume nasceu no papel.** Ela começou como figurinhas que eu desenhei. A ideia era que a mascote tivesse cara de personagem, e não de ícone genérico de banco. Cada humor dela é uma arte diferente, e o app escolhe qual mostrar conforme o que está acontecendo na tela.
+**A Lume é arte própria.** Ela começou como figurinhas que eu desenhei. A ideia era que a mascote tivesse cara de personagem, e não de ícone genérico de banco. Cada humor dela é uma arte diferente, e o app escolhe qual mostrar conforme o que está acontecendo na tela.
 
 **Muita coisa foi refeita até ficar boa.** O cartão chegou a ser 3D de verdade, feito em three.js, mas pesava e não tinha a ver com o resto. Virou um cartão preto fosco com um brilho de uma cor só. O modo escuro também começou bem colorido e foi sendo enxugado até sobrar um único destaque, o verde-limão. Já os gastos usam vários tons desse mesmo verde para separar as categorias.
 
