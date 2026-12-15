@@ -14,9 +14,16 @@
 <img src="docs/capa.webp" alt="Telas do Aurora" width="100%" />
 
 <p>
+  <a href="https://aurora-fictitious-bank.vercel.app"><img src="https://img.shields.io/badge/Abrir%20o%20app-%E2%86%92-C8FF50?style=for-the-badge&labelColor=0B0C10" alt="Abrir o app" /></a>
+</p>
+<sub>Melhor no celular. No computador, aperte F12 e ative o modo de celular.</sub>
+
+<p>
   <a href="#-conheça-a-lume">A Lume</a> ·
+  <a href="#-em-movimento">Em movimento</a> ·
   <a href="#-o-que-dá-pra-fazer">O que dá pra fazer</a> ·
   <a href="#-galeria">Galeria</a> ·
+  <a href="#-como-foi-feito">Como foi feito</a> ·
   <a href="#-rodando-aí">Rodando aí</a> ·
   <a href="#-back-end">Back-end</a>
 </p>
@@ -46,6 +53,23 @@ A Lume é a mascote. Ela te recebe no login, comenta seus gastos, comemora quand
     <td align="center"><img src="public/capi/analista.webp" width="90" /><br /><sub>analisando</sub></td>
     <td align="center"><img src="public/capi/ideia.webp" width="90" /><br /><sub>tive uma ideia</sub></td>
     <td align="center"><img src="public/capi/smug.webp" width="90" /><br /><sub>sabe que é boa</sub></td>
+  </tr>
+</table>
+</div>
+
+---
+
+## 🎬 Em movimento
+
+Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao dedo.
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center"><img src="docs/pix.gif" width="190" /><br /><sub><b>Pix</b><br />segura, arrasta e solta</sub></td>
+    <td align="center"><img src="docs/cartao.gif" width="190" /><br /><sub><b>Congelar cartão</b><br />com gelo nos cantos</sub></td>
+    <td align="center"><img src="docs/cofre.gif" width="190" /><br /><sub><b>Cofrinho</b><br />moeda até o porquinho</sub></td>
+    <td align="center"><img src="docs/gastos.gif" width="190" /><br /><sub><b>Gastos</b><br />a rosca gira</sub></td>
   </tr>
 </table>
 </div>
@@ -128,6 +152,22 @@ E se você chacoalhar o celular, as moedas chacoalham junto.
 
 ---
 
+## 🛠️ Como foi feito
+
+<img src="public/capi/cartao.webp" align="right" width="130" />
+
+**A Lume nasceu no papel.** Ela começou como figurinhas que eu desenhei. A ideia era que a mascote tivesse cara de personagem, e não de ícone genérico de banco. Cada humor dela é uma arte diferente, e o app escolhe qual mostrar conforme o que está acontecendo na tela.
+
+**Muita coisa foi refeita até ficar boa.** O cartão chegou a ser 3D de verdade, feito em three.js, mas pesava e não tinha a ver com o resto. Virou um cartão preto fosco com um brilho de uma cor só. O modo escuro também começou bem colorido e foi sendo enxugado até sobrar um único destaque, o verde-limão. Já os gastos usam vários tons desse mesmo verde para separar as categorias.
+
+**O porquinho deu trabalho.** A primeira versão era feita de formas geométricas e ficou sem graça. As artes de vidro foram geradas com IA no Figma, uma para cada humor, e depois recortadas para entrar no app.
+
+**Front e back separados desde o começo.** O front não tem nenhuma regra de negócio: tudo passa por um cliente HTTP, que hoje conversa com um servidor de mentirinha. Assim, quando o back-end do meu sócio ficar pronto, basta trocar uma variável.
+
+<br clear="right" />
+
+---
+
 ## 🚀 Rodando aí
 
 <img src="public/capi/ideia.webp" align="right" width="110" />
@@ -170,7 +210,7 @@ Tudo o que é regra, dado e segurança fica com o back-end. Os endpoints e a lis
 ---
 
 <div align="center">
-<img src="public/capi/cartao.webp" width="90" />
+<img src="public/capi/rei.webp" width="90" />
 <br />
 <sub>Feito com React, Vite e muita capivara 🧡</sub>
 </div>
