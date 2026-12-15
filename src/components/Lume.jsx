@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 
 // Mascote do Aurora: a capivara. Uma imagem por pose (public/capi), animada por CSS.
-// mood: smug | dinheiro | compras | analista | rei | ideia | aprovado | sacolas | confusa | investindo | susto | festa
+// mood: smug | dinheiro | compras | analista | rei | ideia | aprovado | sacolas | confusa | investindo | susto | festa | celular | monitor | empurrando | detetive | chave | cafe | dormindo | olhos | congelada
 export default function Lume({ mood = 'smug', size = 96, className = '' }) {
   return <img className={`lume lume-${mood} ${className}`} src={`${import.meta.env.BASE_URL}capi/${mood}.webp`} width={size} height={size} alt="" draggable={false} />
 }

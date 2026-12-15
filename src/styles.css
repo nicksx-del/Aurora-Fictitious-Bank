@@ -1234,3 +1234,6 @@ nav.tabs.v2 a.fab{touch-action:none}
 .avisopc summary{cursor:pointer;font-weight:600}
 .avisopc details p{margin-top:8px}
 .avisopc kbd{font-family:ui-monospace,monospace;font-size:12px;padding:1px 6px;border-radius:5px;border:1px solid rgba(127,127,127,.4)}
+.avisopc-capi{animation:avisoEntra .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes avisoEntra{from{transform:scale(.7) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.avisopc-capi{animation:none}}

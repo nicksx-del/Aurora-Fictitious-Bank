@@ -12,10 +12,10 @@ const inicioDia = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
 
 /* ---------- Saudação: a capivara muda com a hora ---------- */
 const PERIODOS = [
-  [5, 'Boa madrugada', 'smug', 'Acordado essa hora? Eu também.'],
-  [12, 'Bom dia', 'analista', 'Café na mão, números em ordem.'],
+  [5, 'Boa madrugada', 'dormindo', 'Acordado essa hora? Eu já tava no quinto sono.'],
+  [12, 'Bom dia', 'cafe', 'Café na mão, números em ordem.'],
   [18, 'Boa tarde', 'ideia', 'Bora fazer o dinheiro render hoje.'],
-  [24, 'Boa noite', 'smug', 'Dia fechado. Bora conferir as contas?'],
+  [24, 'Boa noite', 'dormindo', 'Dia fechado. Bora conferir as contas?'],
 ]
 export function Saudacao({ nome }) {
   const h = new Date().getHours()

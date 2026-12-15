@@ -10,8 +10,8 @@ const FALAS = {
   oi: ['smug', 'Oi! Eu sou o Lume. Bora entrar?'],
   cpf: ['analista', 'Deixa eu conferir esse CPF…'],
   cpfok: ['aprovado', 'CPF certinho. Agora a senha.'],
-  senha: ['ideia', 'Prometo não espiar a senha.'],
-  bio: ['analista', 'Encosta o dedo… escaneando.'],
+  senha: ['olhos', 'Prometo não espiar a senha.'],
+  bio: ['detetive', 'Encosta o dedo… escaneando.'],
   erro: ['susto', 'Opa, algo não bateu. Tenta de novo?'],
   ok: ['festa', 'Bem-vindo de volta!'],
 }
@@ -126,7 +126,7 @@ export default function Login() {
         <div className="pixmenu-fundo escuro" onClick={() => setEsqueci(false)}>
           <div className="cobrar" role="dialog" aria-modal="true" aria-label="Recuperar senha" onClick={(e) => e.stopPropagation()}>
             <i className="grab" />
-            <Lume mood="ideia" size={90} className="centro-capi" />
+            <Lume mood="chave" size={90} className="centro-capi" />
             <b style={{ fontSize: 18 }}>Esqueceu a senha?</b>
             <span className="muted" style={{ fontSize: 14 }}>Num banco de verdade, a gente mandaria um código por SMS ou e-mail para criar uma senha nova. Aqui é fictício: use qualquer senha com 4 ou mais caracteres.</span>
             <button type="button" className="btn" onClick={() => setEsqueci(false)}>Entendi</button>

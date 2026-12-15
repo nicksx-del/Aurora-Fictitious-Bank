@@ -32,7 +32,7 @@ function Protegido({ tabs }) {
   if (!logged) return <Navigate to="/login" replace />
   if (loadError) return (
     <div className="erro-box" role="alert">
-      <Lume mood="smug" size={110} />
+      <Lume mood="susto" size={110} />
       <h1 className="title sm">Opa, tropecei aqui</h1>
       <p className="muted" style={{ margin: 0, fontSize: 14 }}>{loadError}</p>
       <button type="button" className="btn sm" onClick={carregar}>Tentar de novo</button>

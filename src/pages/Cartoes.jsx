@@ -4,6 +4,7 @@ import { createCard, setCardBlocked } from '../api.js'
 import { brl } from '../format.js'
 import { LOGO } from '../asset.js'
 import Icon from '../icons.jsx'
+import Lume from '../components/Lume.jsx'
 import { PainelGelo, Funcoes, gelo } from '../components/Congelado.jsx'
 
 const PASSO = 18 // quanto cada cartão de trás aparece acima do da frente
@@ -207,7 +208,7 @@ export default function Cartoes() {
       {tela === 'bloq' && c && (
         <div className="entra stack grow gap16">
           <div className="row gap12" style={{ gap: 14 }}>
-            <span className="lockic"><Icon n="cadeado" size={26} sw={2} /></span>
+            <Lume mood="detetive" size={72} />
             <div className="stack" style={{ gap: 2 }}><h2 className="title sm">Bloquear cartão?</h2><span className="muted" style={{ fontSize: 14 }}>{finalTxt}</span></div>
           </div>
           <fieldset className="stack gap10">

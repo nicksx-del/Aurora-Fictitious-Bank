@@ -10,6 +10,7 @@ export default function AvisoPC({ children }) {
   const [largura, setLargura] = useState(innerWidth)
   const [ok, setOk] = useState(() => aceitou() || !ehPC())
   const [tutorial, setTutorial] = useState(false)
+  const [pronto, setPronto] = useState(false)
 
   useEffect(() => {
     if (ok) return
@@ -19,7 +20,13 @@ export default function AvisoPC({ children }) {
   }, [ok])
 
   // chegou no tamanho de celular arrastando a janela: libera sozinho
-  useEffect(() => { if (!ok && largura <= ALVO) setOk(true) }, [largura, ok])
+  useEffect(() => {
+    if (ok || largura > ALVO) return
+    if (!tutorial) return setOk(true)
+    setPronto(true) // comemora um instante antes de abrir
+    const t = setTimeout(() => setOk(true), 1600)
+    return () => clearTimeout(t)
+  }, [largura, ok, tutorial])
 
   if (ok) return children
   const usar = () => { try { sessionStorage.setItem(KEY, '1') } catch { /* sem storage */ } setOk(true) }
@@ -28,8 +35,13 @@ export default function AvisoPC({ children }) {
   return (
     <main className="avisopc" role="dialog" aria-modal="true" aria-labelledby="avisopc-t">
       <div className="avisopc-card">
-        <Lume mood={tutorial ? 'ideia' : 'confusa'} size={130} />
-        {!tutorial ? (
+        <Lume key={pronto ? 'p' : tutorial ? 't' : 'a'} mood={pronto ? 'celular' : tutorial ? 'empurrando' : 'monitor'} size={150} className="avisopc-capi" />
+        {pronto ? (
+          <>
+            <h1 id="avisopc-t">Agora sim!</h1>
+            <p>Tamanho de celular. Abrindo o Aurora…</p>
+          </>
+        ) : !tutorial ? (
           <>
             <h1 id="avisopc-t">Opa, isso é um computador?</h1>
             <p>O Aurora foi feito para celular. No computador ele funciona, mas algumas telas podem ficar meio desconfiguradas. Quer usar mesmo assim?</p>

@@ -36,7 +36,7 @@ export function PainelGelo({ c, onDescongelar }) {
   return (
     <div className="pgelo">
       <div className="row gap12">
-        <Lume mood="rei" size={64} />
+        <Lume mood="congelada" size={64} />
         <span className="stack" style={{ gap: 2 }}>
           <b style={{ fontSize: 16 }}>Cartão congelado</b>
           <span className="muted" style={{ fontSize: 13 }}>{desde(agora - t0)} · nenhuma compra passa</span>
