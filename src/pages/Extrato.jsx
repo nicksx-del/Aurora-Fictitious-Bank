@@ -96,7 +96,7 @@ export default function Extrato() {
           ))}
         </section>
       ))}
-      {!grupos.length && <div className="vazio"><Lume mood="smug" size={96} /><p className="muted">{busca ? `Não achei "${busca}". Confere a grafia?` : 'Nada por aqui nesse filtro ainda.'}</p></div>}
+      {!grupos.length && <div className="vazio"><Lume mood="confusa" size={96} /><p className="muted">{busca ? `Não achei "${busca}". Confere a grafia?` : 'Nada por aqui nesse filtro ainda.'}</p></div>}
     </main>
   )
 }

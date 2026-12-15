@@ -126,7 +126,7 @@ export default function Pix() {
       {passo === 3 && rec && (
         <div className="entra stack grow gap10" style={{ alignItems: 'center', textAlign: 'center' }}>
           <div className="festa">
-            <Lume mood="dinheiro" size={112} />
+            <Lume mood="aprovado" size={112} />
             <Confetti />
             <svg className="selo" width="34" height="34" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#2BB3A3" /><path className="risco" d="M24 39l9 9 19-20" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </div>
