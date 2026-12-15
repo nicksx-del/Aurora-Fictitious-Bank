@@ -1,0 +1,147 @@
+import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { useBank } from '../store.jsx'
+import { pixTransfer } from '../api.js'
+import { brl, centsFrom } from '../format.js'
+import Back from '../components/Back.jsx'
+import Lume, { Confetti } from '../components/Lume.jsx'
+
+const CONTATOS = [
+  { nome: 'Lucas Martins', ini: 'LM', chave: 'lucas.m@email.com', banco: 'Banco Aurora' },
+  { nome: 'Júlia Ramos', ini: 'JR', chave: '(35) 99812-4471', banco: 'Banco Fictício S.A.' },
+  { nome: 'Academia Ponto Fit', ini: 'PF', chave: '12.345.678/0001-90', banco: 'Cooperativa Exemplo', cat: 'Academia' },
+]
+const TITULOS = ['Para quem?', 'Quanto?', 'Revise o Pix', 'Comprovante']
+
+export function tipoChave(k) {
+  const dig = k.replace(/\D/g, '')
+  if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(k)) return 'E-mail'
+  if (dig.length === 14 && /[./]/.test(k)) return 'CNPJ'
+  if (dig.length === 11 && /[.-]/.test(k) && !/[()]/.test(k)) return 'CPF'
+  if (dig.length >= 10 && dig.length <= 11) return 'Celular'
+  if (/^[0-9a-f-]{32,36}$/i.test(k)) return 'Chave aleatória'
+  return null
+}
+
+export default function Pix() {
+  const { data, run } = useBank()
+  const saldo = data.saldo
+  const [passo, setPasso] = useState(0)
+  const { state } = useLocation()
+  const [chave, setChave] = useState(state?.chave || '')
+  const [dest, setDest] = useState(null)
+  const [cents, setCents] = useState(state?.cents || 0)
+  const [msg, setMsg] = useState('')
+  const [rec, setRec] = useState(null)
+  const [erro, setErro] = useState('')
+  const [enviando, setEnviando] = useState(false)
+
+  const k = chave.trim()
+  const tipo = tipoChave(k)
+  const d = dest || { nome: 'Destinatário da chave', ini: '?', banco: k }
+  const excede = cents > saldo
+  const valorInvalido = cents <= 0 || excede
+
+  const confirmar = async () => {
+    setErro(''); setEnviando(true)
+    try {
+      setRec(await run(() => pixTransfer({ chave: k, nome: d.nome, banco: d.banco, cents, msg: msg.trim(), cat: d.cat })))
+      setPasso(3)
+    } catch (e) { setErro(e.message) }
+    setEnviando(false)
+  }
+
+  const fmtData = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).replace(', ', ' às ')
+
+  return (
+    <main className="page narrow" style={{ gap: 22 }}>
+      <header className="row gap12">
+        {passo === 0 || passo === 3 ? <Back to="/" label="Voltar ao início" /> : <Back onClick={() => setPasso(passo - 1)} />}
+        <h1 className="title sm">{TITULOS[passo]}</h1>
+      </header>
+      {passo < 3 && (
+        <div className="steps" role="progressbar" aria-label={`Etapa ${passo + 1} de 3`} aria-valuemin="1" aria-valuemax="3" aria-valuenow={passo + 1}>
+          {[0, 1, 2].map((i) => <i key={i} className={i <= passo ? 'on' : ''} />)}
+        </div>
+      )}
+
+      {passo === 0 && (
+        <div className="entra stack grow gap18">
+          <label className="field">Chave Pix
+            <input className="input" value={chave} onChange={(e) => { setChave(e.target.value); setDest(null) }} placeholder="CPF, celular, e-mail ou chave aleatória" autoComplete="off" />
+            <span className={'hint' + (!k ? '' : tipo ? ' ok' : ' err')}>{!k ? 'Cole ou digite a chave de quem vai receber.' : tipo ? 'Chave reconhecida: ' + tipo : 'Formato não reconhecido. Confira a chave.'}</span>
+          </label>
+          <div className="stack" style={{ gap: 4 }}>
+            <h2 style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 600, color: 'var(--gray)' }}>Recentes</h2>
+            {CONTATOS.map((c) => (
+              <button key={c.chave} type="button" className="contato" onClick={() => { setChave(c.chave); setDest(c); setPasso(1) }}>
+                <span className="avatar">{c.ini}</span>
+                <span className="stack" style={{ gap: 2 }}><span style={{ fontSize: 15, fontWeight: 600 }}>{c.nome}</span><span className="muted">{c.chave}</span></span>
+              </button>
+            ))}
+          </div>
+          <button type="button" className="btn push" disabled={!tipo} onClick={() => setPasso(1)}>Continuar</button>
+        </div>
+      )}
+
+      {passo === 1 && (
+        <div className="entra stack grow gap18">
+          <div className="row gap12 surf" style={{ padding: '12px 14px', borderRadius: 14 }}>
+            <span className="avatar" style={{ width: 40, height: 40 }}>{d.ini}</span>
+            <span className="stack" style={{ gap: 2 }}><span style={{ fontSize: 15, fontWeight: 600 }}>{d.nome}</span><span className="muted">{d.banco}</span></span>
+          </div>
+          <label className="field">Valor
+            <input className={'input big' + (excede ? ' err' : '')} value={brl(cents)} onChange={(e) => setCents(centsFrom(e.target.value))} inputMode="numeric" aria-describedby="aj" />
+            <span id="aj" className={'hint' + (excede ? ' err' : '')}>{excede ? 'Valor maior que o saldo de ' + brl(saldo) + '.' : 'Saldo disponível: ' + brl(saldo)}</span>
+          </label>
+          <div className="row gap8">
+            {[1000, 5000, 10000].map((v) => <button key={v} type="button" className="pill out" onClick={() => setCents(cents + v)}>+ {brl(v).replace(',00', '')}</button>)}
+          </div>
+          <label className="field">Mensagem (opcional)
+            <input className="input" style={{ height: 52 }} value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={60} placeholder="Aparece no comprovante" />
+          </label>
+          <button type="button" className="btn push" disabled={valorInvalido} onClick={() => setPasso(2)}>Revisar Pix</button>
+        </div>
+      )}
+
+      {passo === 2 && (
+        <div className="entra stack grow gap18">
+          <div className="stack" style={{ gap: 4 }}>
+            <span className="muted" style={{ fontSize: 14 }}>Você vai enviar</span>
+            <span className="num" style={{ fontFamily: 'var(--title)', fontSize: 40, fontWeight: 700 }}>{brl(cents)}</span>
+          </div>
+          <dl className="dl">
+            {[['Para', d.nome], ['Chave', k], ['Instituição', d.banco], ['Quando', 'Agora'], ['Tarifa', 'Sem tarifa'], ...(msg.trim() ? [['Mensagem', msg.trim()]] : [])].map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
+          </dl>
+          <p className="muted" style={{ margin: 0, lineHeight: 1.5 }}>Confira o nome antes de confirmar. Depois de enviado, o Pix só volta se quem recebeu devolver.</p>
+          <span className="hint err" role="alert">{erro}</span>
+          <div className="push stack gap8">
+            <button type="button" className="btn" disabled={enviando} onClick={confirmar}>{enviando ? 'Enviando…' : 'Confirmar e enviar'}</button>
+            <button type="button" className="link" onClick={() => setPasso(1)}>Alterar valor</button>
+          </div>
+        </div>
+      )}
+
+      {passo === 3 && rec && (
+        <div className="entra stack grow gap10" style={{ alignItems: 'center', textAlign: 'center' }}>
+          <div className="festa">
+            <Lume mood="dinheiro" size={112} />
+            <Confetti />
+            <svg className="selo" width="34" height="34" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#2BB3A3" /><path className="risco" d="M24 39l9 9 19-20" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </div>
+          <h2 style={{ margin: '6px 0 0', fontFamily: 'var(--title)', fontSize: 24, fontWeight: 700 }}>Pix enviado</h2>
+          <span className="num" style={{ fontFamily: 'var(--title)', fontSize: 30, fontWeight: 700 }}>{brl(cents)}</span>
+          <span className="muted" style={{ fontSize: 14 }}>para {d.nome}. Rapidinho, né?</span>
+          <dl className="dl" style={{ width: '100%', marginTop: 10, textAlign: 'left' }}>
+            {[['Data', fmtData(rec.data)], ['De', `${data.user.nome} · Banco Aurora`], ['Saldo após o Pix', brl(rec.saldoApos)], ['ID da transação', rec.id]].map(([a, b]) => <div key={a}><dt style={{ fontSize: 13 }}>{a}</dt><dd className="num" style={{ fontSize: 13 }}>{b}</dd></div>)}
+          </dl>
+          <div className="push stack gap10" style={{ width: '100%' }}>
+            <button type="button" className="btn sec" onClick={() => navigator.share?.({ title: 'Comprovante Pix', text: `Pix de ${brl(cents)} para ${d.nome}. ID ${rec.id}` }).catch(() => {})}>Compartilhar comprovante</button>
+            <Link to="/" className="btn" style={{ color: '#fff' }}>Voltar ao início</Link>
+          </div>
+        </div>
+      )}
+    </main>
+  )
+}
