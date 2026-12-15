@@ -114,9 +114,9 @@ const perto = (de, alvo) => de + ((((alvo - de) % 360) + 540) % 360) - 180
 // a capivara olha os números e escolhe o comentário mais útil
 function insight({ lista, ant, limites, mes, atual, dif }) {
   const estourou = lista.find((c) => limites[c.cat] && c.cents > limites[c.cat])
-  if (estourou) return ['susto', `Opa! ${estourou.cat} passou do limite em ${brl(estourou.cents - limites[estourou.cat])}. Segura a onda até o fim do mês.`]
+  if (estourou) return ['compras', `Opa! ${estourou.cat} passou do limite em ${brl(estourou.cents - limites[estourou.cat])}. Segura a onda até o fim do mês.`]
   const perto = lista.find((c) => limites[c.cat] && c.cents > limites[c.cat] * 0.8)
-  if (perto) return ['investindo', `${perto.cat} já usou ${Math.round((perto.cents / limites[perto.cat]) * 100)}% do limite. Ainda dá, mas com calma.`]
+  if (perto) return ['analista', `${perto.cat} já usou ${Math.round((perto.cents / limites[perto.cat]) * 100)}% do limite. Ainda dá, mas com calma.`]
   const subiu = lista.map((c) => [c, (ant.find((a) => a.cat === c.cat) || {}).cents || 0]).filter(([, a]) => a).sort((x, y) => y[0].cents / y[1] - x[0].cents / x[1])[0]
   if (mes === atual && subiu && subiu[0].cents > subiu[1] * 1.15) return ['analista', `${subiu[0].cat} subiu ${Math.round((subiu[0].cents / subiu[1] - 1) * 100)}% em relação ao mês passado. Fica de olho.`]
   if (mes === atual && dif >= 10) return ['rei', `Você gastou ${dif}% menos que no mês passado. Majestade das finanças.`]

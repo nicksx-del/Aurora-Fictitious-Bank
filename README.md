@@ -40,7 +40,7 @@
 
 A maioria dos apps de banco é séria, cinza e meio sem graça. O Aurora foi feito para ser o contrário disso, sem deixar de parecer um banco.
 
-A Lume é a mascote. Ela te recebe no login, comenta seus gastos, comemora quando você guarda dinheiro e fica emburrada quando você erra a senha. Ela tem 12 humores, e cada um aparece numa hora certa:
+A Lume é a mascote. Ela te recebe no login, comenta seus gastos, comemora quando você guarda dinheiro e fica emburrada quando você erra a senha. Ela muda de humor conforme o que acontece na tela:
 
 <br clear="right" />
 
@@ -53,14 +53,6 @@ A Lume é a mascote. Ela te recebe no login, comenta seus gastos, comemora quand
     <td align="center"><img src="public/capi/analista.webp" width="90" /><br /><sub>analisando</sub></td>
     <td align="center"><img src="public/capi/ideia.webp" width="90" /><br /><sub>tive uma ideia</sub></td>
     <td align="center"><img src="public/capi/smug.webp" width="90" /><br /><sub>sabe que é boa</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="public/capi/aprovado.webp" width="90" /><br /><sub>Pix aprovado</sub></td>
-    <td align="center"><img src="public/capi/sacolas.webp" width="90" /><br /><sub>semana de compras</sub></td>
-    <td align="center"><img src="public/capi/confusa.webp" width="90" /><br /><sub>cadê o extrato?</sub></td>
-    <td align="center"><img src="public/capi/investindo.webp" width="90" /><br /><sub>de olho no limite</sub></td>
-    <td align="center"><img src="public/capi/susto.webp" width="90" /><br /><sub>senha errada!</sub></td>
-    <td align="center"><img src="public/capi/festa.webp" width="90" /><br /><sub>meta batida</sub></td>
   </tr>
 </table>
 </div>

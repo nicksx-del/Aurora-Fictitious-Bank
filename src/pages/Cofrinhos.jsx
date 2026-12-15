@@ -93,7 +93,7 @@ export default function Cofrinhos() {
               <span><em>Falta</em><b className="num">{brl(falta)}</b></span>
               <span><em>Previsão</em><b>{falta === 0 ? 'Concluída' : meses ? quando : '—'}</b></span>
             </div>
-            {falta === 0 && <div className="row gap10"><Lume mood="festa" size={88} /><span style={{ fontSize: 14 }}>Meta batida! Pode comemorar, o porquinho já está.</span></div>}
+            {falta === 0 && <div className="row gap10"><Lume mood="rei" size={88} /><span style={{ fontSize: 14 }}>Meta batida! Pode comemorar, o porquinho já está.</span></div>}
             {falta > 0 && meses > 0 && <span className="muted" style={{ fontSize: 13 }}>Guardando {brl(m.mes)} por mês.</span>}
             <span className="hint err" role="alert">{erro}</span>
           </div>

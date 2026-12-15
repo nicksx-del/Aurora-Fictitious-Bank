@@ -9,11 +9,11 @@ import Lume, { Confetti, Estrelas } from '../components/Lume.jsx'
 const FALAS = {
   oi: ['smug', 'Oi! Eu sou o Lume. Bora entrar?'],
   cpf: ['analista', 'Deixa eu conferir esse CPF…'],
-  cpfok: ['aprovado', 'CPF certinho. Agora a senha.'],
+  cpfok: ['analista', 'CPF certinho. Agora a senha.'],
   senha: ['ideia', 'Prometo não espiar a senha.'],
   bio: ['analista', 'Encosta o dedo… escaneando.'],
-  erro: ['susto', 'Opa, algo não bateu. Tenta de novo?'],
-  ok: ['festa', 'Bem-vindo de volta!'],
+  erro: ['compras', 'Opa, algo não bateu. Tenta de novo?'],
+  ok: ['dinheiro', 'Bem-vindo de volta!'],
 }
 const espera = (ms) => new Promise((r) => setTimeout(r, ms))
 // "lembrar de mim" guarda só o CPF; senha fica com o gerenciador de senhas do aparelho (autocomplete)
