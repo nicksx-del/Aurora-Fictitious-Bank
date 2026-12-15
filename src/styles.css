@@ -1237,3 +1237,8 @@ nav.tabs.v2 a.fab{touch-action:none}
 .avisopc-capi{animation:avisoEntra .45s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes avisoEntra{from{transform:scale(.7) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.avisopc-capi{animation:none}}
+
+/* comprovante do Pix */
+.comprov{max-height:92vh;overflow-y:auto}
+.comprov-prev{display:grid;place-items:center;min-height:200px}
+.comprov-prev img{width:min(100%,300px);height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}

@@ -6,6 +6,7 @@ import { pixTransfer } from '../api.js'
 import { brl, centsFrom } from '../format.js'
 import Back from '../components/Back.jsx'
 import Lume, { Confetti } from '../components/Lume.jsx'
+import Comprovante from '../components/Comprovante.jsx'
 
 const CONTATOS = [
   { nome: 'Lucas Martins', ini: 'LM', chave: 'lucas.m@email.com', banco: 'Banco Aurora' },
@@ -34,6 +35,7 @@ export default function Pix() {
   const [cents, setCents] = useState(state?.cents || 0)
   const [msg, setMsg] = useState('')
   const [rec, setRec] = useState(null)
+  const [comprov, setComprov] = useState(false)
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
 
@@ -137,9 +139,10 @@ export default function Pix() {
             {[['Data', fmtData(rec.data)], ['De', `${data.user.nome} · Banco Aurora`], ['Saldo após o Pix', brl(rec.saldoApos)], ['ID da transação', rec.id]].map(([a, b]) => <div key={a}><dt style={{ fontSize: 13 }}>{a}</dt><dd className="num" style={{ fontSize: 13 }}>{b}</dd></div>)}
           </dl>
           <div className="push stack gap10" style={{ width: '100%' }}>
-            <button type="button" className="btn sec" onClick={() => navigator.share?.({ title: 'Comprovante Pix', text: `Pix de ${brl(cents)} para ${d.nome}. ID ${rec.id}` }).catch(() => {})}>Compartilhar comprovante</button>
+            <button type="button" className="btn sec" onClick={() => setComprov(true)}>Compartilhar comprovante</button>
             <Link to="/" className="btn" style={{ color: '#fff' }}>Voltar ao início</Link>
           </div>
+          {comprov && <Comprovante info={{ cents, para: d.nome, chave: k, banco: d.banco, de: data.user.nome, data: fmtData(rec.data), id: rec.id }} onFechar={() => setComprov(false)} />}
         </div>
       )}
     </main>
