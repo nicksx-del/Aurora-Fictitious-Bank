@@ -44,37 +44,7 @@ A Lume é a mascote. Ela te recebe no login, comenta seus gastos, comemora quand
 
 <br clear="right" />
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center"><img src="public/capi/rei.webp" width="90" /><br /><sub>no controle</sub></td>
-    <td align="center"><img src="public/capi/dinheiro.webp" width="90" /><br /><sub>dinheiro entrando</sub></td>
-    <td align="center"><img src="public/capi/compras.webp" width="90" /><br /><sub>às compras</sub></td>
-    <td align="center"><img src="public/capi/analista.webp" width="90" /><br /><sub>analisando</sub></td>
-    <td align="center"><img src="public/capi/ideia.webp" width="90" /><br /><sub>tive uma ideia</sub></td>
-    <td align="center"><img src="public/capi/smug.webp" width="90" /><br /><sub>sabe que é boa</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="public/capi/aprovado.webp" width="90" /><br /><sub>Pix aprovado</sub></td>
-    <td align="center"><img src="public/capi/sacolas.webp" width="90" /><br /><sub>semana de compras</sub></td>
-    <td align="center"><img src="public/capi/confusa.webp" width="90" /><br /><sub>cadê o extrato?</sub></td>
-    <td align="center"><img src="public/capi/investindo.webp" width="90" /><br /><sub>de olho no limite</sub></td>
-    <td align="center"><img src="public/capi/susto.webp" width="90" /><br /><sub>senha errada!</sub></td>
-    <td align="center"><img src="public/capi/festa.webp" width="90" /><br /><sub>meta batida</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="public/capi/cafe.webp" width="70" /><br /><sub>bom dia</sub></td>
-    <td align="center"><img src="public/capi/dormindo.webp" width="70" /><br /><sub>boa noite</sub></td>
-    <td align="center"><img src="public/capi/olhos.webp" width="70" /><br /><sub>não tô espiando</sub></td>
-    <td align="center"><img src="public/capi/congelada.webp" width="70" /><br /><sub>cartão congelado</sub></td>
-    <td align="center"><img src="public/capi/detetive.webp" width="70" /><br /><sub>investigando</sub></td>
-    <td align="center"><img src="public/capi/chave.webp" width="70" /><br /><sub>esqueci a senha</sub></td>
-    <td align="center"><img src="public/capi/monitor.webp" width="70" /><br /><sub>isso é um PC?</sub></td>
-    <td align="center"><img src="public/capi/empurrando.webp" width="70" /><br /><sub>janela fininha</sub></td>
-    <td align="center"><img src="public/capi/celular.webp" width="70" /><br /><sub>agora sim!</sub></td>
-  </tr>
-</table>
-</div>
+<p align="center"><img src="docs/lume-humores.webp" alt="Os 21 humores da Lume" width="100%" /></p>
 
 ---
 
