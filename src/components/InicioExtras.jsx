@@ -43,7 +43,7 @@ export function useStories({ tx, cofrinhos }) {
     const top = Object.entries(porCat).sort((a, b) => b[1] - a[1])[0]
     const meta = [...cofrinhos].sort((a, b) => b.guardado / b.alvo - a.guardado / a.alvo)[0]
     return [
-      { id: 'semana', titulo: 'Sua semana', arte: totSem > 30000 ? 'compras' : 'rei', cor: '#C6F26B',
+      { id: 'semana', titulo: 'Sua semana', arte: totSem > 30000 ? 'sacolas' : 'rei', cor: '#C6F26B',
         texto: totSem ? `Você gastou ${brl(totSem)} nos últimos 7 dias.${top ? ` O que mais pesou foi ${top[0]}: ${brl(top[1])}.` : ''}` : 'Nenhum gasto nos últimos 7 dias. Lenda.',
         acao: ['Ver gastos', '/gastos'] },
       meta && { id: 'meta', titulo: 'Sua meta', arte: 'dinheiro', cor: '#FBBF24',

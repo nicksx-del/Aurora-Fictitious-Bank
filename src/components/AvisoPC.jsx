@@ -28,7 +28,7 @@ export default function AvisoPC({ children }) {
   return (
     <main className="avisopc" role="dialog" aria-modal="true" aria-labelledby="avisopc-t">
       <div className="avisopc-card">
-        <Lume mood={tutorial ? 'ideia' : 'smug'} size={130} />
+        <Lume mood={tutorial ? 'ideia' : 'confusa'} size={130} />
         {!tutorial ? (
           <>
             <h1 id="avisopc-t">Opa, isso é um computador?</h1>
