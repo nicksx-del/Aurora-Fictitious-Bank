@@ -15,21 +15,25 @@
 
 <p>
   <a href="https://aurora-fictitious-bank.vercel.app"><img src="https://img.shields.io/badge/Abrir%20o%20app-%E2%86%92-C8FF50?style=for-the-badge&labelColor=0B0C10" alt="Abrir o app" /></a>
+  <a href="#-rodando-aí"><img src="https://img.shields.io/badge/Rodar%20localmente-%3C%2F%3E-8A6CFF?style=for-the-badge&labelColor=0B0C10" alt="Rodar localmente" /></a>
 </p>
-<sub>Melhor no celular. No computador, aperte F12 e ative o modo de celular.</sub>
+
+<sub>📱 Feito para celular · no computador, o próprio app te ensina a deixar a janela no tamanho certo</sub>
+
+<br /><br />
 
 <p>
-  <a href="#-conheça-a-lume">A Lume</a> ·
-  <a href="#-em-movimento">Em movimento</a> ·
-  <a href="#-o-que-dá-pra-fazer">O que dá pra fazer</a> ·
-  <a href="#-modo-claro">Modo claro</a> ·
-  <a href="#-quando-algo-dá-errado">Erros</a> ·
-  <a href="#-como-foi-feito">Como foi feito</a> ·
-  <a href="#-rodando-aí">Rodando aí</a> ·
-  <a href="#-back-end">Back-end</a>
+  <a href="#-conheça-a-lume"><img src="https://img.shields.io/badge/A%20Lume-161B22?style=flat-square" alt="A Lume" /></a>
+  <a href="#-em-movimento"><img src="https://img.shields.io/badge/Em%20movimento-161B22?style=flat-square" alt="Em movimento" /></a>
+  <a href="#-o-que-dá-pra-fazer"><img src="https://img.shields.io/badge/Funções-161B22?style=flat-square" alt="Funções" /></a>
+  <a href="#-modo-claro"><img src="https://img.shields.io/badge/Modo%20claro-161B22?style=flat-square" alt="Modo claro" /></a>
+  <a href="#-quando-algo-dá-errado"><img src="https://img.shields.io/badge/Erros-161B22?style=flat-square" alt="Erros" /></a>
+  <a href="#-como-foi-feito"><img src="https://img.shields.io/badge/Bastidores-161B22?style=flat-square" alt="Bastidores" /></a>
+  <a href="#-rodando-aí"><img src="https://img.shields.io/badge/Rodando%20aí-161B22?style=flat-square" alt="Rodando aí" /></a>
+  <a href="#-back-end"><img src="https://img.shields.io/badge/Back--end-161B22?style=flat-square" alt="Back--end" /></a>
 </p>
 
-<sub>Projeto de portfólio. Não tem dinheiro de verdade aqui, e o Aurora não é um banco regulado.</sub>
+<sub>Projeto de portfólio · sem dinheiro de verdade · o Aurora não é um banco regulado</sub>
 
 </div>
 
