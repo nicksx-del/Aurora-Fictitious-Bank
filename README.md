@@ -88,17 +88,7 @@ Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao de
 
 ## 🛠️ Como foi feito
 
-<img src="public/capi/cartao.webp" align="right" width="130" />
-
-**A Lume é arte própria.** Ela começou como figurinhas que eu desenhei. A ideia era que a mascote tivesse cara de personagem, e não de ícone genérico de banco. Cada humor dela é uma arte diferente, e o app escolhe qual mostrar conforme o que está acontecendo na tela.
-
-**Muita coisa foi refeita até ficar boa.** O cartão chegou a ser 3D de verdade, feito em three.js, mas pesava e não tinha a ver com o resto. Virou um cartão preto fosco com um brilho de uma cor só. O modo escuro também começou bem colorido e foi sendo enxugado até sobrar um único destaque, o verde-limão. Já os gastos usam vários tons desse mesmo verde para separar as categorias.
-
-**O porquinho deu trabalho.** A primeira versão era feita de formas geométricas e ficou sem graça. As artes de vidro foram geradas com IA no Figma, uma para cada humor, e depois recortadas para entrar no app.
-
-**Front e back separados desde o começo.** O front não tem nenhuma regra de negócio: tudo passa por um cliente HTTP, que hoje conversa com um servidor de mentirinha. Assim, quando o back-end do meu sócio ficar pronto, basta trocar uma variável.
-
-<br clear="right" />
+<p align="center"><img src="docs/bastidores.webp" alt="Bastidores: a Lume como arte própria, o cartão refeito, o porquinho de vidro e front e back separados" width="100%" /></p>
 
 ---
 
