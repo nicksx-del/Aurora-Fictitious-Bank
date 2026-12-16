@@ -110,23 +110,57 @@ Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao de
 
 ## 🚀 Rodando aí
 
-<img src="public/capi/ideia.webp" align="right" width="110" />
+<img src="public/capi/ideia.webp" align="right" width="120" />
+
+Três comandos e a Lume já está te esperando no navegador:
 
 ```bash
-npm install
-npm run dev      # abre em http://localhost:5173
-npm test         # testa a API simulada e o leitor de QR do Pix
-npm run build    # gera a pasta dist/
+git clone https://github.com/nicksx-del/Aurora-Fictitious-Bank.git
+cd Aurora-Fictitious-Bank
+npm install && npm run dev
 ```
 
-Para entrar, use **qualquer CPF com 11 números** e uma **senha de 4 caracteres ou mais**. Os dados ficam salvos no próprio navegador. Se quiser começar do zero, é só limpar o `localStorage`.
+```bash
+npm test         # testa a API simulada, o leitor de QR e o comprovante
+npm run build    # gera a versão de produção em dist/
+```
 
 <br clear="right" />
 
+> [!TIP]
+> **Login de teste:** qualquer CPF com 11 números e uma senha de 4 caracteres ou mais.
+> Os dados ficam salvos no próprio navegador. Para começar do zero, limpe o `localStorage`.
+
 ### Como o código é organizado
 
-| Onde | O que tem |
-|---|---|
+```text
+Aurora-Fictitious-Bank/
+├── public/
+│   └── capi/                 # todas as artes da Lume
+├── src/
+│   ├── pages/                # uma tela por arquivo
+│   │   ├── Inicio.jsx
+│   │   ├── Pix.jsx
+│   │   ├── Cartoes.jsx
+│   │   ├── Gastos.jsx
+│   │   ├── Cofrinhos.jsx
+│   │   ├── Extrato.jsx
+│   │   └── Login.jsx
+│   ├── components/           # peças reutilizáveis
+│   │   ├── Lume.jsx          # a mascote mora aqui
+│   │   ├── TabBar.jsx        # barra com o Pix no meio
+│   │   ├── Comprovante.jsx   # comprovante em imagem
+│   │   └── AvisoPC.jsx       # aviso para quem abre no computador
+│   ├── mock/                 # servidor de mentirinha no navegador
+│   ├── api.js                # cliente HTTP, sem regra de negócio
+│   ├── store.jsx             # estado compartilhado do app
+│   └── styles.css            # cores, tipografia e os dois temas
+├── test/                     # testes com node:test
+├── BACKEND.md                # contrato para o back-end
+└── vercel.json               # todas as rotas abrem o app
+```
+
+---|---|
 | `src/pages/` | uma tela por arquivo |
 | `src/components/` | as peças reutilizáveis (a Lume mora em `Lume.jsx`) |
 | `src/styles.css` | cores, tipografia e os dois temas |
