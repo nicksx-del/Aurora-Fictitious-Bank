@@ -22,3 +22,10 @@ if (import.meta.env.PROD && import.meta.env.VITE_ROUTER !== 'memory' && 'service
 createRoot(document.getElementById('root')).render(
   <StrictMode><Router><BankProvider><App /></BankProvider></Router></StrictMode>
 )
+
+// some com a abertura: espera ela terminar de entrar (~1,7 s) e dá o zoom para dentro do app
+const splash = document.getElementById('splash')
+if (splash) {
+  const resto = Math.max(0, 1700 - (performance.now() - (window.__t0 || 0)))
+  setTimeout(() => { splash.classList.add('sai'); setTimeout(() => splash.remove(), 1000) }, resto)
+}
