@@ -29,7 +29,7 @@ function AtalhosPix({ fechar, fazer, hover }) {
 }
 
 // câmera + BarcodeDetector (Chrome/Android); onde não existe, avisa e oferece o copia e cola
-function Scanner({ fechar }) {
+export function Scanner({ fechar }) {
   const nav = useNavigate()
   const video = useRef(null)
   const [msg, setMsg] = useState('Aponte para o QR code do Pix')
@@ -69,7 +69,7 @@ function Scanner({ fechar }) {
   )
 }
 
-function Cobrar({ nome, fechar }) {
+export function Cobrar({ nome, fechar }) {
   const chave = nome.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') + '@aurora.pix' // fictícia
   const [ok, setOk] = useState(false)
   const copiar = async () => { try { await navigator.clipboard.writeText(chave); setOk(true); vibra(8); setTimeout(() => setOk(false), 1500) } catch { /* sem permissão */ } }
@@ -115,7 +115,7 @@ export default function TabBar() {
   const t = useRef(null), abriu = useRef(false), hv = useRef(null)
   const fazer = async (id) => {
     setMenu(false); setHover(null); vibra(12)
-    if (id === 'pagar') nav('/pix')
+    if (id === 'pagar') nav('/pix', { state: { direto: true } })
     if (id === 'qr') setScan(true)
     if (id === 'cobrar') setCobrar(true)
     if (id === 'colar') {

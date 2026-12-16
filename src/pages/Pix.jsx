@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
 import { Link } from 'react-router-dom'
 import { useBank } from '../store.jsx'
@@ -7,6 +8,8 @@ import { brl, centsFrom } from '../format.js'
 import Back from '../components/Back.jsx'
 import Lume, { Confetti } from '../components/Lume.jsx'
 import Comprovante from '../components/Comprovante.jsx'
+import { Cobrar, Scanner } from '../components/TabBar.jsx'
+import Icon from '../icons.jsx'
 
 const CONTATOS = [
   { nome: 'Lucas Martins', ini: 'LM', chave: 'lucas.m@email.com', banco: 'Banco Aurora' },
@@ -14,6 +17,7 @@ const CONTATOS = [
   { nome: 'Academia Ponto Fit', ini: 'PF', chave: '12.345.678/0001-90', banco: 'Cooperativa Exemplo', cat: 'Academia' },
 ]
 const TITULOS = ['Para quem?', 'Quanto?', 'Revise o Pix', 'Comprovante']
+const titulo = (p) => (p < 0 ? 'Pix' : TITULOS[p])
 
 export function tipoChave(k) {
   const dig = k.replace(/\D/g, '')
@@ -28,8 +32,10 @@ export function tipoChave(k) {
 export default function Pix() {
   const { data, run } = useBank()
   const saldo = data.saldo
-  const [passo, setPasso] = useState(0)
   const { state } = useLocation()
+  const [passo, setPasso] = useState(state?.chave || state?.direto ? 0 : -1) // -1 = central do Pix
+  const [cobrar, setCobrar] = useState(false)
+  const [scan, setScan] = useState(false)
   const [chave, setChave] = useState(state?.chave || '')
   const [dest, setDest] = useState(null)
   const [cents, setCents] = useState(state?.cents || 0)
@@ -38,6 +44,14 @@ export default function Pix() {
   const [comprov, setComprov] = useState(false)
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
+
+  // o leitor de QR navega para cá com a chave: entra direto na transferência
+  useEffect(() => { if (state?.chave) { setChave(state.chave); setCents(state.cents || 0); setDest(null); setPasso(0); setScan(false) } }, [state])
+  const colar = async () => {
+    let t = ''
+    try { t = (await navigator.clipboard.readText()).trim().slice(0, 80) } catch { /* sem permissão: abre vazio */ }
+    setChave(t); setDest(null); setPasso(0)
+  }
 
   const k = chave.trim()
   const tipo = tipoChave(k)
@@ -59,14 +73,59 @@ export default function Pix() {
   return (
     <main className="page narrow" style={{ gap: 22 }}>
       <header className="row gap12">
-        {passo === 0 || passo === 3 ? <Back to="/" label="Voltar ao início" /> : <Back onClick={() => setPasso(passo - 1)} />}
-        <h1 className="title sm">{TITULOS[passo]}</h1>
+        {passo === -1 || passo === 3 ? <Back to="/" label="Voltar ao início" /> : <Back onClick={() => setPasso(passo - 1)} />}
+        <h1 className="title sm">{titulo(passo)}</h1>
       </header>
-      {passo < 3 && (
+      {passo >= 0 && passo < 3 && (
         <div className="steps" role="progressbar" aria-label={`Etapa ${passo + 1} de 3`} aria-valuemin="1" aria-valuemax="3" aria-valuenow={passo + 1}>
           {[0, 1, 2].map((i) => <i key={i} className={i <= passo ? 'on' : ''} />)}
         </div>
       )}
+
+      {passo === -1 && (
+        <div className="entra stack grow gap18 pixhub">
+          <section className="pixhub-saldo">
+            <span className="stack" style={{ gap: 4 }}>
+              <span className="muted" style={{ fontSize: 13 }}>Disponível para Pix</span>
+              <b className="num">{brl(saldo)}</b>
+            </span>
+            <Lume mood="dinheiro" size={84} />
+          </section>
+
+          <button type="button" className="pixhub-main" onClick={() => { setChave(''); setDest(null); setPasso(0) }}>
+            <span className="pixhub-ic"><Icon n="pix" size={26} sw={2.2} /></span>
+            <span className="stack" style={{ gap: 2, textAlign: 'left' }}><b>Transferir</b><span>Para chave, contato ou QR</span></span>
+            <Icon n="prox" size={20} />
+          </button>
+
+          <div className="pixhub-grid">
+            {[['Receber', 'Sua chave para cobrar', 'salario', () => setCobrar(true)],
+              ['Ler QR Code', 'Aponte a câmera', 'qr', () => setScan(true)],
+              ['Copia e cola', 'Cole o código do Pix', 'extrato', colar],
+              ['Minhas chaves', 'Chave cadastrada', 'cadeado', () => setCobrar(true)]].map(([t, sub, ic, fn]) => (
+              <button key={t} type="button" className="pixhub-op" onClick={fn}>
+                <span className="pixhub-ic sm"><Icon n={ic} size={20} sw={2} /></span>
+                <b>{t}</b><span>{sub}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="stack" style={{ gap: 10 }}>
+            <h2 className="pixhub-h">Enviar de novo</h2>
+            <div className="pixhub-recentes">
+              {CONTATOS.map((c) => (
+                <button key={c.chave} type="button" onClick={() => { setChave(c.chave); setDest(c); setPasso(1) }}>
+                  <span className="avatar">{c.ini}</span><span>{c.nome.split(' ')[0]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <p className="pixhub-dica"><Lume mood="ideia" size={40} /> Dica: segure o botão do Pix na barra de baixo para abrir esses atalhos de qualquer tela.</p>
+        </div>
+      )}
+      {cobrar && createPortal(<Cobrar nome={data.user.nome} fechar={() => setCobrar(false)} />, document.body)}
+      {scan && createPortal(<Scanner fechar={() => setScan(false)} />, document.body)}
 
       {passo === 0 && (
         <div className="entra stack grow gap18">
