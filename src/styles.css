@@ -1286,3 +1286,6 @@ nav.tabs.v2 a.fab{touch-action:none}
 @media (prefers-reduced-motion:reduce){.pixhub-op{animation:none}}
 /* símbolo oficial do Pix na barra, pintado com a cor do botão */
 .pixlogo{display:block;width:26px;height:26px;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.inst-btn{flex:none;margin-left:auto;height:36px;padding:0 16px;border:0;border-radius:18px;background:var(--lime,#C8FF50);color:#0B0C10;font-weight:700;font-size:13px;cursor:pointer}
+:root[data-theme="light"] .inst-btn{background:var(--violet,#6c5ce7);color:#fff}
+.dica.instalar{border-color:rgba(200,255,80,.35)}

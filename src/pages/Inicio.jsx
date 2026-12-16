@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useBank } from '../store.jsx'
 import { brl, signed, diaLabel, monthKeyOf } from '../format.js'
@@ -28,6 +28,29 @@ function Dica() {
       <Lume mood="ideia" size={64} />
       <div className="stack" style={{ gap: 2 }}><b>Dica do dia</b><span>{DICAS[new Date().getDate() % DICAS.length]}</span></div>
       <button type="button" className="x" onClick={fechar} aria-label="Fechar dica"><Icon n="x" size={16} /></button>
+    </aside>
+  )
+}
+
+// convite para instalar como app (só aparece quando o navegador permite e o app ainda não foi instalado)
+function Instalar() {
+  const [ev, setEv] = useState(() => window.__instalar || null)
+  const [fechado, setFechado] = useState(() => { try { return localStorage.getItem('aurora.instalar') === 'nao' } catch { return false } })
+  useEffect(() => {
+    const f = () => setEv(window.__instalar)
+    const ok = () => { window.__instalar = null; setEv(null) }
+    addEventListener('aurora-instalar', f); addEventListener('appinstalled', ok)
+    return () => { removeEventListener('aurora-instalar', f); removeEventListener('appinstalled', ok) }
+  }, [])
+  if (!ev || fechado) return null
+  const instalar = async () => { ev.prompt(); await ev.userChoice.catch(() => {}); window.__instalar = null; setEv(null) }
+  const fechar = () => { try { localStorage.setItem('aurora.instalar', 'nao') } catch { /* sem storage */ } setFechado(true) }
+  return (
+    <aside className="dica instalar" aria-label="Instalar o app">
+      <Lume mood="celular" size={64} />
+      <div className="stack" style={{ gap: 2 }}><b>Leve o Aurora no bolso</b><span>Instale como app: abre em tela cheia e funciona sem internet.</span></div>
+      <button type="button" className="inst-btn" onClick={instalar}>Instalar</button>
+      <button type="button" className="x" onClick={fechar} aria-label="Agora não"><Icon n="x" size={16} /></button>
     </aside>
   )
 }
@@ -107,6 +130,7 @@ export default function Inicio() {
           </section>
 
           <Atalhos />
+          <Instalar />
           <Dica />
 
           <section aria-labelledby="cards" className="stack gap10">
