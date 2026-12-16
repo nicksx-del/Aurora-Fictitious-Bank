@@ -22,7 +22,7 @@
   <a href="#-conheça-a-lume">A Lume</a> ·
   <a href="#-em-movimento">Em movimento</a> ·
   <a href="#-o-que-dá-pra-fazer">O que dá pra fazer</a> ·
-  <a href="#-galeria">Galeria</a> ·
+  <a href="#-modo-claro">Modo claro</a> ·
   <a href="#-como-foi-feito">Como foi feito</a> ·
   <a href="#-rodando-aí">Rodando aí</a> ·
   <a href="#-back-end">Back-end</a>
@@ -86,22 +86,9 @@ Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao de
 
 ---
 
-## 🖼️ Galeria
+## ☀️ Modo claro
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center"><img src="docs/login.webp" width="200" /><br /><sub>Login</sub></td>
-    <td align="center"><img src="docs/pix.webp" width="200" /><br /><sub>Pix</sub></td>
-    <td align="center"><img src="docs/extrato.webp" width="200" /><br /><sub>Extrato</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/inicio-claro.webp" width="200" /><br /><sub>Início · modo claro</sub></td>
-    <td align="center"><img src="docs/gastos-claro.webp" width="200" /><br /><sub>Gastos · modo claro</sub></td>
-    <td align="center"><img src="docs/cofrinhos.webp" width="200" /><br /><sub>Cofrinhos</sub></td>
-  </tr>
-</table>
-</div>
+<p align="center"><img src="docs/modo-claro.webp" alt="Modo claro do Aurora: Início, Gastos e Cofrinhos" width="100%" /></p>
 
 ---
 
