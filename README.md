@@ -157,13 +157,18 @@ Aurora-Fictitious-Bank/
 
 ## 🔌 Back-end
 
-<img src="public/capi/analista.webp" align="right" width="110" />
+<p align="center"><img src="docs/backend.webp" alt="Telas, estado e cliente HTTP; o cliente fala com o servidor do sócio quando há VITE_API_URL, senão com o servidor simulado" width="100%" /></p>
 
-Este repositório é o front-end. Enquanto o servidor de verdade não fica pronto, os dados vêm de um back-end simulado que roda no navegador.
+Para trocar o servidor simulado pelo de verdade, basta uma variável:
 
-Tudo o que é regra, dado e segurança fica com o back-end. Os endpoints e a lista do que ainda falta estão no **[BACKEND.md](BACKEND.md)**. Para ligar a API real, rode `cp .env.example .env` e preencha o `VITE_API_URL`.
+```bash
+cp .env.example .env
+# no .env:
+VITE_API_URL=http://localhost:3000
+```
 
-<br clear="right" />
+> [!NOTE]
+> Os endpoints, o formato dos dados e a lista do que ainda falta no servidor estão no **[BACKEND.md](BACKEND.md)**.
 
 ---
 
