@@ -25,37 +25,70 @@ async function desenhar(estilo, info) {
   const linhas = [['Para', info.para], ['Chave', mascarar(info.chave)], ['Instituição', info.banco], ['De', info.de], ['Data', info.data], ['ID da transação', info.id]]
 
   if (estilo === 'divertido') {
-    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#7B61FF'); g.addColorStop(1, '#2A1670')
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
-    // confete
-    const cores = ['#C8FF50', '#FFC53D', '#FFFFFF', '#B9A8FF']
-    for (let i = 0; i < 46; i++) {
-      const x = (i * 197) % W, y = (i * 131) % 560 + 20, s = 10 + (i % 4) * 5
-      ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.fillStyle = cores[i % 4]; ctx.globalAlpha = 0.75
-      i % 3 ? ctx.fillRect(-s / 2, -s / 4, s, s / 2) : (ctx.beginPath(), ctx.arc(0, 0, s / 2.5, 0, 7), ctx.fill()); ctx.restore()
-    }
+    const LIMA = '#C8FF50', TXT = '#F0F6FC', CINZA = '#8B949E', PAINEL = '#161B22', BORDA = '#262C36'
+    ctx.fillStyle = '#0B0C10'; ctx.fillRect(0, 0, W, H)
+    const brilho = (x, y, r, cor) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, cor); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H) }
+    brilho(W - 80, 120, 760, 'rgba(200,255,80,.16)')
+    brilho(60, H - 80, 620, 'rgba(140,110,255,.12)')
     const [lume, logo] = await Promise.all([carregar(BASE + 'capi/aprovado.webp'), carregar(BASE + 'aurora-logo.png')])
-    const lw = 360, lh = lume.height * (lw / lume.width)
-    ctx.drawImage(lume, (W - lw) / 2, 70, lw, lh)
-    ctx.textAlign = 'center'; ctx.fillStyle = '#fff'
-    ctx.font = T(800, 64); ctx.fillText('Pix enviado!', W / 2, 140 + lh)
-    ctx.font = T(800, 120); ctx.fillStyle = '#C8FF50'; ctx.fillText(brl(info.cents), W / 2, 270 + lh)
-    // cartão branco
-    const y0 = 330 + lh, ch = 6 * 92 + 60
-    ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16
-    caixa(ctx, 70, y0, W - 140, ch, 44); ctx.fillStyle = '#fff'; ctx.fill()
-    ctx.shadowColor = 'transparent'
-    linhas.forEach(([a, b], i) => {
-      const y = y0 + 70 + i * 92
-      ctx.textAlign = 'left'; ctx.fillStyle = '#7A7490'; ctx.font = I(500, 30); ctx.fillText(a, 120, y)
-      ctx.textAlign = 'right'; ctx.fillStyle = '#1B1530'; ctx.font = I(600, 32); ctx.fillText(cortar(ctx, b, 560), W - 120, y)
-      if (i < 5) { ctx.fillStyle = '#EEEAF7'; ctx.fillRect(120, y + 34, W - 240, 2) }
-    })
-    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = I(500, 30)
-    ctx.fillText('A Lume conferiu tudo. Pode ficar tranquilo.', W / 2, y0 + ch + 52)
-    const gw = 230, gh = logo.height * (gw / logo.width)
-    ctx.drawImage(logo, (W - gw) / 2, H - 110 - gh, gw, gh)
-    ctx.font = I(500, 24); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('Banco fictício · projeto de portfólio', W / 2, H - 50)
+
+    // topo: logo + chip
+    const lw = 190, lh = logo.height * (lw / logo.width)
+    ctx.drawImage(logo, 80, 96 - lh / 2, lw, lh)
+    ctx.font = I(600, 26); const chip = 'Comprovante Pix', cw = ctx.measureText(chip).width + 48
+    caixa(ctx, W - 80 - cw, 70, cw, 52, 26); ctx.strokeStyle = BORDA; ctx.lineWidth = 2; ctx.stroke()
+    ctx.fillStyle = CINZA; ctx.textAlign = 'left'; ctx.fillText(chip, W - 80 - cw + 24, 105)
+
+    // status + valor gigante
+    ctx.fillStyle = LIMA; ctx.beginPath(); ctx.arc(96, 262, 12, 0, 7); ctx.fill()
+    ctx.font = I(600, 32); ctx.fillText('Pix enviado', 124, 274)
+    const [inteiro, cent] = brl(info.cents).split(',')
+    // encolhe o valor até caber antes do selo da Lume
+    let px = 150, iw, cw2
+    do { ctx.font = T(800, px); iw = ctx.measureText(inteiro).width; ctx.font = T(800, px * 0.55); cw2 = ctx.measureText(',' + cent).width; px -= 6 } while (iw + cw2 > W - 72 - 380 && px > 60)
+    px += 6
+    ctx.fillStyle = TXT; ctx.font = T(800, px); ctx.fillText(inteiro, 72, 440)
+    ctx.fillStyle = LIMA; ctx.font = T(800, px * 0.55); ctx.fillText(',' + cent, 72 + iw + 4, 440)
+    ctx.fillStyle = CINZA; ctx.font = I(500, 28); ctx.fillText(info.data, 80, 500)
+
+    // selo da Lume
+    ctx.save(); ctx.translate(W - 210, 350); ctx.rotate(0.12)
+    ctx.fillStyle = PAINEL; ctx.beginPath(); ctx.arc(0, 0, 150, 0, 7); ctx.fill()
+    ctx.strokeStyle = LIMA; ctx.lineWidth = 6; ctx.setLineDash([14, 12]); ctx.beginPath(); ctx.arc(0, 0, 138, 0, 7); ctx.stroke(); ctx.setLineDash([])
+    const sw = 210, sh = lume.height * (sw / lume.width); ctx.drawImage(lume, -sw / 2, -sh / 2 - 6, sw, sh)
+    ctx.restore()
+
+    // de -> para
+    const bloco = (y, rot, nome, sub, destaque) => {
+      caixa(ctx, 72, y, W - 144, 150, 36); ctx.fillStyle = PAINEL; ctx.fill(); ctx.strokeStyle = destaque ? 'rgba(200,255,80,.45)' : BORDA; ctx.lineWidth = 2; ctx.stroke()
+      const ini = nome.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase()
+      ctx.fillStyle = destaque ? LIMA : '#2A303B'; ctx.beginPath(); ctx.arc(150, y + 75, 44, 0, 7); ctx.fill()
+      ctx.fillStyle = destaque ? '#0B0C10' : TXT; ctx.font = T(800, 32); ctx.textAlign = 'center'; ctx.fillText(ini, 150, y + 87)
+      ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText(rot, 222, y + 58)
+      ctx.fillStyle = TXT; ctx.font = I(600, 36); ctx.fillText(cortar(ctx, nome, W - 144 - 190), 222, y + 100)
+      ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText(cortar(ctx, sub, W - 144 - 190), 222, y + 132)
+    }
+    bloco(600, 'De', info.de, 'Banco Aurora', false)
+    // seta entre os blocos
+    ctx.fillStyle = '#0B0C10'; ctx.beginPath(); ctx.arc(W / 2, 772, 34, 0, 7); ctx.fill()
+    ctx.strokeStyle = LIMA; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(W / 2, 772, 30, 0, 7); ctx.stroke()
+    ctx.beginPath(); ctx.moveTo(W / 2, 756); ctx.lineTo(W / 2, 788); ctx.moveTo(W / 2 - 12, 776); ctx.lineTo(W / 2, 788); ctx.lineTo(W / 2 + 12, 776); ctx.stroke()
+    bloco(770 + 24, 'Para', info.para, `${mascarar(info.chave)} · ${info.banco}`, true)
+
+    // ID
+    caixa(ctx, 72, 990, W - 144, 110, 30); ctx.fillStyle = PAINEL; ctx.fill(); ctx.strokeStyle = BORDA; ctx.lineWidth = 2; ctx.stroke()
+    ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText('ID da transação', 112, 1036)
+    ctx.fillStyle = TXT; ctx.font = '600 30px ui-monospace, "DejaVu Sans Mono", monospace'; ctx.fillText(info.id, 112, 1076)
+
+    // frase da Lume
+    ctx.fillStyle = TXT; ctx.font = T(700, 44); ctx.textAlign = 'center'
+    ctx.fillText('Prontinho, caiu na conta.', W / 2, 1230)
+    ctx.fillStyle = CINZA; ctx.font = I(500, 28); ctx.fillText('A Lume conferiu cada centavo.', W / 2, 1280)
+
+    // rodapé
+    ctx.strokeStyle = BORDA; ctx.lineWidth = 2; ctx.setLineDash([10, 10]); ctx.beginPath(); ctx.moveTo(80, H - 150); ctx.lineTo(W - 80, H - 150); ctx.stroke(); ctx.setLineDash([])
+    ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText('Banco fictício · projeto de portfólio', 80, H - 84)
+    ctx.textAlign = 'right'; ctx.fillStyle = LIMA; ctx.font = I(600, 24); ctx.fillText('aurora-fictitious-bank.vercel.app', W - 80, H - 84)
   } else {
     ctx.fillStyle = '#FAFAF7'; ctx.fillRect(0, 0, W, H)
     ctx.fillStyle = '#111'; ctx.textAlign = 'left'
