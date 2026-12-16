@@ -67,20 +67,9 @@ Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao de
 
 ## ✨ O que dá pra fazer
 
-<table align="center">
-  <tr>
-    <td><img src="docs/card-inicio.webp" width="380" alt="Início" /></td>
-    <td><img src="docs/card-pix.webp" width="380" alt="Pix" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/card-cartoes.webp" width="380" alt="Cartões" /></td>
-    <td><img src="docs/card-gastos.webp" width="380" alt="Gastos" /></td>
-  </tr>
-  <tr>
-    <td><img src="docs/card-cofrinhos.webp" width="380" alt="Cofrinhos" /></td>
-    <td><img src="docs/card-extrato.webp" width="380" alt="Extrato" /></td>
-  </tr>
-</table>
+<p align="center"><img src="docs/dia-a-dia.webp" alt="Início, Pix e Cartões" width="100%" /></p>
+
+<p align="center"><img src="docs/dinheiro-organizado.webp" alt="Gastos, Cofrinhos e Extrato" width="100%" /></p>
 
 <p align="center"><sub>Também tem modo claro, login em que a Lume reage ao que você digita, aviso para quem abre no computador e uma 404 caprichada.</sub></p>
 
