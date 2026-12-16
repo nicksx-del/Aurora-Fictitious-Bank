@@ -57,7 +57,7 @@ Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao de
 
 <p align="center"><img src="docs/dinheiro-organizado.webp" alt="Gastos, Cofrinhos e Extrato" width="100%" /></p>
 
-<p align="center"><sub>Também tem modo claro, login em que a Lume reage ao que você digita e um aviso para quem abre no computador.</sub></p>
+<p align="center"><sub>E mais: instala no celular como app (com abertura animada e funcionando offline), comprovante do Pix em imagem, login em que a Lume reage ao que você digita e aviso para quem abre no computador.</sub></p>
 
 ---
 
