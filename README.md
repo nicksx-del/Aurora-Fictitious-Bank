@@ -23,6 +23,7 @@
   <a href="#-em-movimento">Em movimento</a> ·
   <a href="#-o-que-dá-pra-fazer">O que dá pra fazer</a> ·
   <a href="#-modo-claro">Modo claro</a> ·
+  <a href="#-quando-algo-dá-errado">Erros</a> ·
   <a href="#-como-foi-feito">Como foi feito</a> ·
   <a href="#-rodando-aí">Rodando aí</a> ·
   <a href="#-back-end">Back-end</a>
@@ -71,13 +72,17 @@ Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao de
 
 <p align="center"><img src="docs/dinheiro-organizado.webp" alt="Gastos, Cofrinhos e Extrato" width="100%" /></p>
 
-<p align="center"><sub>Também tem modo claro, login em que a Lume reage ao que você digita, aviso para quem abre no computador e uma 404 caprichada.</sub></p>
+<p align="center"><sub>Também tem modo claro, login em que a Lume reage ao que você digita e um aviso para quem abre no computador.</sub></p>
 
 ---
 
 ## ☀️ Modo claro
 
 <p align="center"><img src="docs/modo-claro.webp" alt="Modo claro do Aurora: Início, Gastos e Cofrinhos" width="100%" /></p>
+
+## 🧯 Quando algo dá errado
+
+<p align="center"><img src="docs/erros.webp" alt="Senha errada, busca vazia e página 404" width="100%" /></p>
 
 ---
 
