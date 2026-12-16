@@ -1,39 +1,35 @@
 <div align="center">
 
-<img src="public/aurora-logo.png" alt="Aurora" height="52" />
-
-<p><b>O banco digital onde quem cuida do seu dinheiro é uma capivara.</b></p>
-
-<p>
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS-puro-C8FF50?style=flat-square" />
-  <img src="https://img.shields.io/badge/status-portf%C3%B3lio-8A6CFF?style=flat-square" />
-</p>
-
-<img src="docs/capa.webp" alt="Telas do Aurora" width="100%" />
-
-<p>
-  <a href="https://aurora-fictitious-bank.vercel.app"><img src="https://img.shields.io/badge/Abrir%20o%20app-%E2%86%92-C8FF50?style=for-the-badge&labelColor=0B0C10" alt="Abrir o app" /></a>
-  <a href="#-rodando-aí"><img src="https://img.shields.io/badge/Rodar%20localmente-%3C%2F%3E-8A6CFF?style=for-the-badge&labelColor=0B0C10" alt="Rodar localmente" /></a>
-</p>
-
-<sub>📱 Feito para celular · no computador, o próprio app te ensina a deixar a janela no tamanho certo</sub>
+<img src="docs/capa.gif" alt="Aurora: o banco digital onde quem cuida do seu dinheiro é uma capivara" width="100%" />
 
 <br /><br />
 
-<p>
-  <a href="#-conheça-a-lume"><img src="https://img.shields.io/badge/A%20Lume-161B22?style=flat-square" alt="A Lume" /></a>
-  <a href="#-em-movimento"><img src="https://img.shields.io/badge/Em%20movimento-161B22?style=flat-square" alt="Em movimento" /></a>
-  <a href="#-o-que-dá-pra-fazer"><img src="https://img.shields.io/badge/Funções-161B22?style=flat-square" alt="Funções" /></a>
-  <a href="#-modo-claro"><img src="https://img.shields.io/badge/Modo%20claro-161B22?style=flat-square" alt="Modo claro" /></a>
-  <a href="#-quando-algo-dá-errado"><img src="https://img.shields.io/badge/Erros-161B22?style=flat-square" alt="Erros" /></a>
-  <a href="#-como-foi-feito"><img src="https://img.shields.io/badge/Bastidores-161B22?style=flat-square" alt="Bastidores" /></a>
-  <a href="#-rodando-aí"><img src="https://img.shields.io/badge/Rodando%20aí-161B22?style=flat-square" alt="Rodando aí" /></a>
-  <a href="#-back-end"><img src="https://img.shields.io/badge/Back--end-161B22?style=flat-square" alt="Back--end" /></a>
-</p>
+<a href="https://aurora-fictitious-bank.vercel.app"><img src="docs/btn-abrir.webp" height="56" alt="Abrir o app" /></a>
+&nbsp;
+<a href="#-rodando-aí"><img src="docs/btn-codigo.webp" height="56" alt="Rodar na sua máquina" /></a>
 
-<sub>Projeto de portfólio · sem dinheiro de verdade · o Aurora não é um banco regulado</sub>
+<br /><br />
+
+<img src="docs/numeros.webp" width="100%" alt="8 telas, 21 humores da Lume, 12 testes passando, 3 dependências e 0 dinheiro de verdade" />
+
+<br /><br />
+
+<table>
+  <tr>
+    <td><a href="#-conheça-a-lume"><img src="docs/nav/lume.webp" width="190" alt="A Lume" /></a></td>
+    <td><a href="#-em-movimento"><img src="docs/nav/movimento.webp" width="190" alt="Em movimento" /></a></td>
+    <td><a href="#-o-que-dá-pra-fazer"><img src="docs/nav/funcoes.webp" width="190" alt="Funções" /></a></td>
+    <td><a href="#-modo-claro"><img src="docs/nav/claro.webp" width="190" alt="Modo claro" /></a></td>
+  </tr>
+  <tr>
+    <td><a href="#-quando-algo-dá-errado"><img src="docs/nav/erros.webp" width="190" alt="Erros" /></a></td>
+    <td><a href="#-como-foi-feito"><img src="docs/nav/bastidores.webp" width="190" alt="Bastidores" /></a></td>
+    <td><a href="#-rodando-aí"><img src="docs/nav/rodar.webp" width="190" alt="Rodar" /></a></td>
+    <td><a href="#-back-end"><img src="docs/nav/backend.webp" width="190" alt="Back-end" /></a></td>
+  </tr>
+</table>
+
+<sub>Feito para celular · no computador, o próprio app te ensina a deixar a janela no tamanho certo · projeto de portfólio, sem dinheiro de verdade</sub>
 
 </div>
 
