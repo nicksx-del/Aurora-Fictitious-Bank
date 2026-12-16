@@ -52,16 +52,16 @@ A Lume é a mascote. Ela te recebe no login, comenta seus gastos, comemora quand
 
 Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao dedo.
 
-<div align="center">
-<table>
+<table align="center">
   <tr>
-    <td align="center"><img src="docs/pix.gif" width="190" /><br /><sub><b>Pix</b><br />segura, arrasta e solta</sub></td>
-    <td align="center"><img src="docs/cartao.gif" width="190" /><br /><sub><b>Congelar cartão</b><br />com gelo nos cantos</sub></td>
-    <td align="center"><img src="docs/cofre.gif" width="190" /><br /><sub><b>Cofrinho</b><br />moeda até o porquinho</sub></td>
-    <td align="center"><img src="docs/gastos.gif" width="190" /><br /><sub><b>Gastos</b><br />a rosca gira</sub></td>
+    <td><img src="docs/pix.gif" width="380" alt="Pix: segura, arrasta e solta" /></td>
+    <td><img src="docs/cartao.gif" width="380" alt="Congelar cartão com gelo nos cantos" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/cofre.gif" width="380" alt="Cofrinho: moeda até o porquinho" /></td>
+    <td><img src="docs/gastos.gif" width="380" alt="Gastos: a rosca gira com o dedo" /></td>
   </tr>
 </table>
-</div>
 
 ---
 
