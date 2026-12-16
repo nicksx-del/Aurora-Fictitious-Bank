@@ -177,8 +177,11 @@ Tudo o que é regra, dado e segurança fica com o back-end. Os endpoints e a lis
 
 ---
 
-<div align="center">
-<img src="public/capi/rei.webp" width="90" />
-<br />
-<sub>Feito com React, Vite e muita capivara 🧡</sub>
-</div>
+<p align="center"><img src="docs/fim.webp" alt="A Lume dormindo: obrigado por chegar até aqui" width="100%" /></p>
+
+<p align="center">
+  <a href="https://aurora-fictitious-bank.vercel.app"><img src="https://img.shields.io/badge/Abrir%20o%20app-%E2%86%92-C8FF50?style=for-the-badge&labelColor=0B0C10" alt="Abrir o app" /></a>
+  <a href="https://github.com/nicksx-del/Aurora-Fictitious-Bank/stargazers"><img src="https://img.shields.io/github/stars/nicksx-del/Aurora-Fictitious-Bank?style=for-the-badge&label=Deixar%20uma%20estrela&color=8A6CFF&labelColor=0B0C10&logo=github" alt="Deixar uma estrela" /></a>
+</p>
+
+<p align="center"><sub>Feito por <a href="https://github.com/nicksx-del">@nicksx-del</a> · Banco fictício, sem dinheiro de verdade · Projeto de portfólio</sub></p>
