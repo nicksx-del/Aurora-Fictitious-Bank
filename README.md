@@ -117,41 +117,32 @@ npm run build    # gera a versão de produção em dist/
 
 ### Como o código é organizado
 
+Uma tela por arquivo, nenhuma regra de negócio no front e a Lume num componente só.
+
 ```text
 Aurora-Fictitious-Bank/
-├── public/
-│   └── capi/                 # todas as artes da Lume
+│
 ├── src/
-│   ├── pages/                # uma tela por arquivo
-│   │   ├── Inicio.jsx
-│   │   ├── Pix.jsx
-│   │   ├── Cartoes.jsx
-│   │   ├── Gastos.jsx
-│   │   ├── Cofrinhos.jsx
-│   │   ├── Extrato.jsx
-│   │   └── Login.jsx
-│   ├── components/           # peças reutilizáveis
-│   │   ├── Lume.jsx          # a mascote mora aqui
-│   │   ├── TabBar.jsx        # barra com o Pix no meio
-│   │   ├── Comprovante.jsx   # comprovante em imagem
-│   │   └── AvisoPC.jsx       # aviso para quem abre no computador
-│   ├── mock/                 # servidor de mentirinha no navegador
-│   ├── api.js                # cliente HTTP, sem regra de negócio
-│   ├── store.jsx             # estado compartilhado do app
-│   └── styles.css            # cores, tipografia e os dois temas
-├── test/                     # testes com node:test
-├── BACKEND.md                # contrato para o back-end
-└── vercel.json               # todas as rotas abrem o app
+│   ├── pages/                 # as telas
+│   │   ├── Inicio.jsx  Pix.jsx  Cartoes.jsx  Gastos.jsx
+│   │   └── Cofrinhos.jsx  Extrato.jsx  Login.jsx  NaoEncontrado.jsx
+│   │
+│   ├── components/            # peças reutilizáveis
+│   │   ├── Lume.jsx           → a mascote e seus 21 humores
+│   │   ├── TabBar.jsx         → barra flutuante com o Pix no meio
+│   │   ├── Comprovante.jsx    → comprovante do Pix em imagem
+│   │   └── AvisoPC.jsx        → aviso para quem abre no computador
+│   │
+│   ├── api.js                 # cliente HTTP, sem regra de negócio
+│   ├── mock/                  # servidor de mentirinha no navegador
+│   ├── store.jsx              # estado compartilhado do app
+│   └── styles.css             # cores, tipografia e os dois temas
+│
+├── public/capi/               # todas as artes da Lume
+├── test/                      # testes com node:test
+├── BACKEND.md                 # contrato com o back-end
+└── vercel.json                # toda rota abre o app
 ```
-
----|---|
-| `src/pages/` | uma tela por arquivo |
-| `src/components/` | as peças reutilizáveis (a Lume mora em `Lume.jsx`) |
-| `src/styles.css` | cores, tipografia e os dois temas |
-| `src/store.jsx` | o estado compartilhado do app |
-| `src/api.js` | o cliente HTTP, sem nenhuma regra de negócio |
-| `src/mock/` | o servidor de mentirinha que roda no navegador |
-| `public/capi/` | todas as artes da Lume |
 
 ---
 
