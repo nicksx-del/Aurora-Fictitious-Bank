@@ -2,17 +2,13 @@
 
 <img src="docs/capa.gif" alt="Aurora: o banco digital onde quem cuida do seu dinheiro é uma capivara" width="100%" />
 
-<br /><br />
-
+<p>
 <a href="https://aurora-fictitious-bank.vercel.app"><img src="docs/btn-abrir.webp" height="56" alt="Abrir o app" /></a>
 &nbsp;
 <a href="#-rodando-aí"><img src="docs/btn-codigo.webp" height="56" alt="Rodar na sua máquina" /></a>
-
-<br /><br />
+</p>
 
 <img src="docs/numeros.webp" width="100%" alt="8 telas, 21 humores da Lume, 12 testes passando, 3 dependências e 0 dinheiro de verdade" />
-
-<br /><br />
 
 <table>
   <tr>
