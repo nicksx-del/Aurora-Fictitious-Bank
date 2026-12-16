@@ -1284,3 +1284,5 @@ nav.tabs.v2 a.fab{touch-action:none}
 :root[data-theme="light"] .pixhub-logo{background:#fff}
 :root[data-theme="light"] .pixhub-ic.sm{color:var(--violet,#6c5ce7)}
 @media (prefers-reduced-motion:reduce){.pixhub-op{animation:none}}
+/* símbolo oficial do Pix na barra, pintado com a cor do botão */
+.pixlogo{display:block;width:26px;height:26px;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}

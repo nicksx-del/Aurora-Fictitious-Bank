@@ -151,7 +151,7 @@ export default function TabBar() {
         <NavLink key={to} data-ic={ic} to={to} end className={to === '/pix' ? 'fab' + (menu ? ' aberto' : '') : undefined}
           onClick={(e) => { if (to === '/pix' && abriu.current) { e.preventDefault(); abriu.current = false; return } vibra(10) }}
           {...(to === '/pix' ? { onPointerDown: segura, onPointerUp: solta, onContextMenu: (e) => e.preventDefault(), 'aria-haspopup': 'menu' } : {})}>
-          <span className="i"><Icon n={ic} size={to === '/pix' ? 24 : 22} />{to === '/extrato' && novos > 0 && <b className="badge" aria-label={`${novos} novas`}>{novos > 9 ? '9+' : novos}</b>}</span>
+          <span className="i">{to === '/pix' ? <i className="pixlogo" aria-hidden="true" style={{ "--logo": `url(${import.meta.env.BASE_URL}pix-simbolo.png)` }} /> : <Icon n={ic} size={22} />}{to === '/extrato' && novos > 0 && <b className="badge" aria-label={`${novos} novas`}>{novos > 9 ? '9+' : novos}</b>}</span>
           <span className="rot">{label}</span>
         </NavLink>
       ))}
