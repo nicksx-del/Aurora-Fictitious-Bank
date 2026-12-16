@@ -28,6 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* abertura: aparece antes do JS carregar, some quando o app estiver pronto */
+html{background:#0A0D16}
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0A0D16;overflow:hidden;transition:opacity .4s ease .5s}
 #splash::before{content:"";position:absolute;width:140vmax;height:140vmax;border-radius:50%;background:radial-gradient(circle,rgba(200,255,80,.22),transparent 55%);animation:spGlow 1.2s ease-out both}
 #splash .sp{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
