@@ -10,22 +10,19 @@
 
 <img src="docs/numeros.webp" width="100%" alt="8 telas, 21 humores da Lume, 12 testes passando, 3 dependências e 0 dinheiro de verdade" />
 
-<table>
-  <tr>
-    <td><a href="#-conheça-a-lume"><img src="docs/nav/lume.webp" width="190" alt="A Lume" /></a></td>
-    <td><a href="#-em-movimento"><img src="docs/nav/movimento.webp" width="190" alt="Em movimento" /></a></td>
-    <td><a href="#-o-que-dá-pra-fazer"><img src="docs/nav/funcoes.webp" width="190" alt="Funções" /></a></td>
-    <td><a href="#-modo-claro"><img src="docs/nav/claro.webp" width="190" alt="Modo claro" /></a></td>
-  </tr>
-  <tr>
-    <td><a href="#-quando-algo-dá-errado"><img src="docs/nav/erros.webp" width="190" alt="Erros" /></a></td>
-    <td><a href="#-como-foi-feito"><img src="docs/nav/bastidores.webp" width="190" alt="Bastidores" /></a></td>
-    <td><a href="#-rodando-aí"><img src="docs/nav/rodar.webp" width="190" alt="Rodar" /></a></td>
-    <td><a href="#-back-end"><img src="docs/nav/backend.webp" width="190" alt="Back-end" /></a></td>
-  </tr>
-</table>
+<p>
+<a href="#-conheça-a-lume"><img src="docs/nav/lume.webp" width="200" alt="A Lume" /></a>
+<a href="#-em-movimento"><img src="docs/nav/movimento.webp" width="200" alt="Em movimento" /></a>
+<a href="#-o-que-dá-pra-fazer"><img src="docs/nav/funcoes.webp" width="200" alt="Funções" /></a>
+<a href="#-modo-claro"><img src="docs/nav/claro.webp" width="200" alt="Modo claro" /></a>
+<br />
+<a href="#-quando-algo-dá-errado"><img src="docs/nav/erros.webp" width="200" alt="Erros" /></a>
+<a href="#-como-foi-feito"><img src="docs/nav/bastidores.webp" width="200" alt="Bastidores" /></a>
+<a href="#-rodando-aí"><img src="docs/nav/rodar.webp" width="200" alt="Rodar" /></a>
+<a href="#-back-end"><img src="docs/nav/backend.webp" width="200" alt="Back-end" /></a>
+</p>
 
-<sub>Feito para celular · no computador, o próprio app te ensina a deixar a janela no tamanho certo · projeto de portfólio, sem dinheiro de verdade</sub>
+<sub>📱 Feito para celular &nbsp;·&nbsp; projeto de portfólio</sub>
 
 </div>
 
