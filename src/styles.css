@@ -1289,3 +1289,39 @@ nav.tabs.v2 a.fab{touch-action:none}
 .inst-btn{flex:none;margin-left:auto;height:36px;padding:0 16px;border:0;border-radius:18px;background:var(--lime,#C8FF50);color:#0B0C10;font-weight:700;font-size:13px;cursor:pointer}
 :root[data-theme="light"] .inst-btn{background:var(--violet,#6c5ce7);color:#fff}
 .dica.instalar{border-color:rgba(200,255,80,.35)}
+
+/* ===== Modo claro "papel e verde" — mesma família do modo escuro ===== */
+:root[data-theme="light"]{
+  --bg:#F4F2EA; --page:#EAE7DC; --surf:#FFFEFA; --surf2:#EFECE2; --line:#E8E4D8; --fill:#EEEBE0; --bd:#D9D4C4; --bd2:#E3DFD1; --dim:#B8B2A0;
+  --text:#15171C; --text2:#3B3E45; --gray:#7B7766;
+  --violet:#3F6E0F; --lilac:#3F6E0F; --lilac2:#3F6E0F; --bar:#5C8F1F; --chip:#EAF5D0; --teal:#3F7D12; --estrela:#7FB52A;
+  --lime:#C8FF50; --limefg:#15171C; --glass:rgba(255,254,250,.8); --glassbd:rgba(40,36,20,.08);
+  --login-glow:#E6F4C2; --cofre-glow:#E8F3CC; --tabbg:rgba(255,254,250,.94);
+  --sh:0 1px 2px rgba(40,36,20,.05),0 6px 18px rgba(40,36,20,.06);
+  --mesh:radial-gradient(420px 320px at 100% 0%,rgba(200,255,80,.28),transparent),radial-gradient(360px 260px at 0% 0%,rgba(230,224,200,.6),transparent);
+  --g0:#2F5A0C; --g1:#4C7A12; --g2:#6E9E2A; --g3:#96BE4E; --g4:#BCD88A; --g5:#DCEBBE;
+  --pg-linha:#4C7A12; --pg-corpo:#F4F8E8; --pg-corpo2:#E6F0CC; --pg-olho:#15171C; --pg-sombra:rgba(40,36,20,.12);
+  --pv-fundo:rgba(120,160,40,.06); --pv-rosto:#15171C; --pv-fenda:#E6F0CC;
+}
+:root[data-theme="light"] .btn{background:#15171C;color:#fff;box-shadow:0 5px 0 #000}
+:root[data-theme="light"] .btn.sec,:root[data-theme="light"] .btn.ghost{background:var(--surf);color:var(--text);border:1px solid var(--bd);box-shadow:0 5px 0 var(--bd)}
+:root[data-theme="light"] .val.in,:root[data-theme="light"] .resumo b.in{color:var(--teal)}
+:root[data-theme="light"] .tabs a[aria-current="page"]{color:var(--text)}
+:root[data-theme="light"] nav.tabs.v2 .fundo-barra{background:var(--surf)}
+:root[data-theme="light"] .gastos .ico.gico{background:color-mix(in srgb,currentColor 12%,transparent)}
+:root[data-theme="light"] .fx{background:var(--g1)}:root[data-theme="light"] .vr{background:var(--g4)}
+:root[data-theme="light"] .gdia i{background:#DCD8C8}
+:root[data-theme="light"] .gdia.pico i{background:var(--g1)}
+:root[data-theme="light"] .gdia.hoje i{background:#15171C}
+:root[data-theme="light"] .evl{stroke:var(--g1)}
+:root[data-theme="light"] .evp circle:nth-child(2){stroke:var(--g1)}
+:root[data-theme="light"] #evg stop{stop-color:var(--g2)}
+:root[data-theme="light"] .pixhub-main{background:var(--lime);color:#15171C;box-shadow:0 6px 0 #6E8F1E}
+:root[data-theme="light"] .pixhub-main:active{box-shadow:0 2px 0 #6E8F1E}
+:root[data-theme="light"] .pixhub-logo{background:#15171C}
+:root[data-theme="light"] .inst-btn{background:#15171C;color:#fff}
+:root[data-theme="light"] .pgadd{background:var(--lime);color:#15171C;box-shadow:0 5px 0 #6E8F1E}
+:root[data-theme="light"] .porcovidro #pv-borda stop{stop-color:#4C7A12}
+:root[data-theme="light"] .ghero.v3{background:#15171C;border:0;box-shadow:0 10px 24px rgba(40,36,20,.18);--text:#F0F2EA;--text2:#D5D8CC;--gray:#9A9C92;--g0:#E4FFA8;--g1:#C6F26B;--g2:#9BD34A;--g3:#6FAE3A;--g4:#4E8A34;--g5:#36652A;color:#F0F2EA}
+:root[data-theme="light"] .ghero.v3 .gchip.bom{background:rgba(198,242,107,.14);color:#C6F26B}
+:root[data-theme="light"] .ghero.v3 .gchip.ruim{background:rgba(255,255,255,.1);color:#D5D8CC}
