@@ -6,6 +6,7 @@ import { LOGO } from '../asset.js'
 import Icon from '../icons.jsx'
 import Lume from '../components/Lume.jsx'
 import { PainelGelo, Funcoes, gelo } from '../components/Congelado.jsx'
+import { Fatura, Cashback, Compras } from '../components/CartoesExtras.jsx'
 
 const PASSO = 18 // quanto cada cartão de trás aparece acima do da frente
 const numero = (c) => '5321 0000 4821 ' + c.final // fictício: o back-end real nunca deve mandar o número inteiro sem pedido
@@ -68,6 +69,7 @@ export default function Cartoes() {
   const [motivo, setMotivo] = useState('temp')
   const [form, setForm] = useState({ apelido: '', tipo: 'Virtual', estilo: 'capi' })
   const [erro, setErro] = useState('')
+  const [aba, setAba] = useState('dados') // abas do detalhe: dados | seguranca
   const [ocupado, setOcupado] = useState(false)
   const y0 = useRef(null), moveu = useRef(false)
 
@@ -97,7 +99,7 @@ export default function Cartoes() {
       navigator.vibrate?.(10); setSaindo(dir); setDy(0)
       setTimeout(() => { setOrdem(dir > 0 ? [...ord.slice(1), ord[0]] : [ord[n - 1], ...ord.slice(0, -1)]); setSaindo(0) }, 260)
     } else setDy(0)
-    if (!moveu.current) { setCopiado(''); setTela('ver') }
+    if (!moveu.current) { setCopiado(''); setAba(c?.bloq ? 'seguranca' : 'dados'); setTela('ver') }
   }
 
   const copiar = async (txt, qual) => {
@@ -114,7 +116,6 @@ export default function Cartoes() {
   const confirmarBloq = async () => { if (await tentar(() => run(() => setCardBlocked(c.id, true, motivo)))) setTela('feito') }
 
   const finalTxt = c ? `Cartão ${c.nome} final ${c.final}` : ''
-  const mostraLimite = tela === 'pilha' || tela === 'ver'
 
   return (
     <main className="page has-tabs">
@@ -143,6 +144,14 @@ export default function Cartoes() {
 
           {tela === 'ver' && (
             <div className="revela">
+              {!c.cancelado && (
+                <div className="cx-abas" role="tablist" aria-label="Detalhes do cartão">
+                  {[['dados', 'Dados'], ['seguranca', c.bloq ? '❄ Segurança' : 'Segurança']].map(([id, t]) => (
+                    <button key={id} type="button" role="tab" aria-selected={aba === id} className={aba === id ? 'on' : ''} onClick={() => setAba(id)}>{t}</button>
+                  ))}
+                </div>
+              )}
+              {(aba === 'dados' || c.cancelado) && <div className="entra stack" style={{ gap: 10 }}>
               {c.cancelado ? <p className="muted" style={{ margin: 0, textAlign: 'center' }}>Este cartão foi cancelado. Os dados não podem mais ser usados.</p> : <>
               <div className="linhad">
                 <span className="stack" style={{ gap: 2 }}><em>Número</em><b className="num">{numero(c)}</b></span>
@@ -156,12 +165,15 @@ export default function Cartoes() {
                 </div>
               </div>
               </>}
+              </div>}
+              {aba === 'seguranca' && !c.cancelado && <div className="entra stack" style={{ gap: 12 }}>
               <span className="hint err" role="alert">{erro}</span>
               {c.bloq && !c.cancelado && <PainelGelo key={c.id} c={c} onDescongelar={congelar} />}
               {!c.cancelado && <Funcoes c={c} />}
               <button type="button" className={'btn congela' + (c.bloq ? ' on' : '')} disabled={ocupado || c.cancelado} onClick={congelar}>
                 <Icon n="cadeado" size={18} sw={2.2} />{c.cancelado ? 'Cartão cancelado' : c.bloq ? 'Descongelar cartão' : 'Congelar cartão'}
               </button>
+              </div>}
               <div className="row" style={{ justifyContent: 'space-between' }}>
                 <button type="button" className="link" onClick={() => setTela('pilha')}>Fechar</button>
                 {!c.cancelado && <button type="button" className="link" style={{ color: 'var(--red, #E5484D)' }} onClick={() => { setMotivo('perda'); setErro(''); setTela('bloq') }}>Perdi ou foi roubado</button>}
@@ -246,11 +258,11 @@ export default function Cartoes() {
       )}
 
       </div>
-      {mostraLimite && (
-        <div className="surf stack gap10">
-          <div className="row" style={{ justifyContent: 'space-between' }}><span style={{ fontSize: 15, fontWeight: 600 }}>Limite usado</span><span className="muted num" style={{ fontSize: 14 }}>R$ 340 de R$ 1.000</span></div>
-          <div className="row gap10"><div className="gbar grow" style={{ height: 10 }}><i style={{ width: '34%', background: 'var(--bar)' }} /></div><span className="selopct">34%</span></div>
-          <span className="muted">Fatura fecha em 20 dez</span>
+      {tela === 'pilha' && (
+        <div className="stack entra" style={{ gap: 16 }}>
+          <Fatura />
+          <Cashback tx={data.tx} />
+          <Compras tx={data.tx} />
         </div>
       )}
       </div>

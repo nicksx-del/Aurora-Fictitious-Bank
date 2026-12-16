@@ -57,3 +57,8 @@ O que hoje é provisório no front e muda quando a API real existir:
 - **Login com Google** (`Login.jsx`): hoje o botão é só visual e entra com a conta de exemplo. Para valer: OAuth do Google no servidor (validar o ID token) e trocar o botão pelo oficial do Google Identity Services, que já traz o logo e as regras de marca.
 - **Mock**: `fakeServer.js` usa a chave `aurora.db.v2` (seis meses de histórico de exemplo).
 
+
+### Cartões: fatura e cashback (front pronto, dados fixos)
+- [ ] `GET /cards/:id/invoice` → `{ total, limite, fechaDia, venceDia, status }` (hoje o front usa R$ 340 de R$ 1.000, fecha dia 20).
+- [ ] Código Pix copia e cola real para pagar a fatura (hoje é fictício).
+- [ ] `GET /cashback` → `{ saldo, minimoResgate }` e `POST /cashback/redeem` (hoje o front calcula 1% das compras de débito e crédito do mês e resgata a partir de R$ 10, sem ação real).

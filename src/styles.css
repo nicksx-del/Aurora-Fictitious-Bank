@@ -1350,3 +1350,45 @@ nav.tabs.v2 a.fab{touch-action:none}
 .moeda-voa.sobre{transform:translate(-50%,-50%) scale(1.2) rotate(12deg);box-shadow:none;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--lime) 70%,transparent)) drop-shadow(0 14px 18px rgba(0,0,0,.35))}
 .pv-moeda{background:radial-gradient(circle at 32% 28%,#F7D27A,#E0A93B 58%,#A86F16)!important;border:2px solid #A86F16!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
 @media (prefers-reduced-motion:reduce){.coin::after{animation:none}}
+
+/* ===== Cartões: fatura, cashback, compras e abas ===== */
+.cx-fatura{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:26px;background:radial-gradient(120% 100% at 100% 0%,color-mix(in srgb,var(--lime) 14%,transparent),transparent 60%),var(--surf);border:1px solid var(--bd2)}
+.cx-tag{display:inline-flex;align-items:center;gap:6px;width:max-content;font-size:12px;font-weight:700;color:var(--gray)}
+.cx-tag i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 25%,transparent)}
+.cx-valor{font-family:var(--title);font-size:34px;font-weight:800;letter-spacing:-.02em}
+.cx-pagar{flex:none;height:42px;padding:0 20px;border:0;border-radius:21px;background:var(--lime);color:#0B0C10;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 0 #6E8F1E;transition:transform .1s,box-shadow .1s}
+.cx-pagar:active{transform:translateY(3px);box-shadow:0 1px 0 #6E8F1E}
+.cx-pagar.sec{background:var(--fill);color:var(--text);box-shadow:0 4px 0 var(--bd)}
+.cx-pagar:disabled{opacity:.45;cursor:default;transform:none}
+.cx-limite{display:flex;flex-direction:column;gap:8px}
+.cx-barra{height:10px;border-radius:5px;background:var(--fill);overflow:hidden}
+.cx-barra.fino{height:6px}
+.cx-barra i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--g3,#6FAE3A),var(--lime));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cx-limite b{color:var(--text)}.cx-disp{color:var(--lime)!important}
+.cx-cash{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 8px;border-radius:24px;background:var(--surf);border:1px solid var(--bd2)}
+.cx-h{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gray)}
+.cx-lista{list-style:none;margin:0;padding:4px 16px;border-radius:22px;background:var(--surf);border:1px solid var(--bd2)}
+.cx-lista li{display:flex;align-items:center;gap:12px;padding:12px 0}
+.cx-lista li+li{border-top:1px solid var(--bd2)}
+.cx-lista b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-lista em{font-style:normal;font-size:12px;color:var(--gray)}
+.cx-lista b.num{margin-left:auto;flex:none}
+.cx-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--fill);color:var(--lime);flex:none}
+.cx-abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:var(--fill)}
+.cx-abas button{height:40px;border:0;border-radius:12px;background:none;color:var(--gray);font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.cx-abas button.on{background:var(--surf);color:var(--text);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+:root[data-theme="light"] .cx-disp{color:var(--teal)!important}
+:root[data-theme="light"] .cx-ic{color:var(--teal)}
+:root[data-theme="light"] .cx-tag i{background:#7FB52A}
+
+/* brilho que passa pelo cartão, como plástico de verdade */
+.wcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);background-size:250% 100%;background-position:130% 0;animation:cardBrilho 6s ease-in-out infinite;mix-blend-mode:screen}
+.wcard.blocked::after{animation:none;opacity:0}
+@keyframes cardBrilho{0%,70%{background-position:130% 0}100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.wcard::after{animation:none}}
+.cx-cash .cx-pagar{padding:0 16px}
+/* acabamento dos cartões: textura fosca, número em relevo e borda metálica */
+.wcard{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.35)}
+.wcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.18;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wcard .pan{text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 0 rgba(0,0,0,.45);letter-spacing:.18em}
