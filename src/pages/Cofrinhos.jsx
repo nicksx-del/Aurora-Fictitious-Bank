@@ -11,6 +11,9 @@ const Moeda = ({ cx, cy }) => <circle cx={cx} cy={cy} r="9" fill="#F7C95C" strok
 const QUIPS_IN = ['Gostoso, esse barulhinho.', 'Mais uma pra conta.', 'O porquinho agradece.', 'Assim que se faz.']
 const QUIPS_OUT = ['Ele vai sentir falta.', 'Tudo bem, às vezes precisa.', 'Emprestado, tá?', 'Volta logo, viu?']
 
+// cada valor vira uma moeda de um metal: bronze, prata e ouro
+const TIER = { 1000: 'bronze', 5000: 'prata', 10000: 'ouro' }
+
 export default function Cofrinhos() {
   const { data, run } = useBank()
   const metas = data.cofrinhos
@@ -103,7 +106,7 @@ export default function Cofrinhos() {
           <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>Guardar agora · toque ou arraste até o porquinho</span>
           <div className="pgacoes">
             {[1000, 5000, 10000].map((v) => (
-              <button key={v} type="button" className="pgadd moeda" disabled={ocupado}
+              <button key={v} type="button" className={"moeda " + TIER[v]} disabled={ocupado} aria-label={`Guardar ${brl(v)}`}
                 onPointerDown={(e) => { e.preventDefault(); ini.current = { v, x: e.clientX, y: e.clientY, moveu: false }; try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* noop */ } }}
                 onPointerMove={(e) => {
                   const c = ini.current; if (!c) return
@@ -122,11 +125,11 @@ export default function Cofrinhos() {
                   setArrasto(null)
                 }}
                 onPointerCancel={() => { ini.current = null; setArrasto(null) }}>
-                <span>+</span>{brl(v).replace(',00', '')}
+                <span className="coin"><i>R$</i><b>{v / 100}</b></span>
               </button>
             ))}
           </div>
-          {arrasto && <div className={'moeda-voa' + (arrasto.sobre ? ' sobre' : '')} style={{ left: arrasto.x, top: arrasto.y }} aria-hidden="true">{brl(arrasto.v).replace(',00', '')}</div>}
+          {arrasto && <div className={'moeda-voa ' + TIER[arrasto.v] + (arrasto.sobre ? ' sobre' : '')} style={{ left: arrasto.x, top: arrasto.y }} aria-hidden="true"><span className="coin"><i>R$</i><b>{arrasto.v / 100}</b></span></div>}
           <button type="button" className="pgret" disabled={ocupado || m.guardado < 5000} onClick={() => mover(-5000)}>Retirar R$ 50</button>
          </div>
         </div>

@@ -1,5 +1,5 @@
 // Service worker do Aurora: abre sem internet e carrega rápido depois da primeira visita.
-const CACHE = 'aurora-v5'
+const CACHE = 'aurora-v6'
 const BASE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/favicon.png']
 
 self.addEventListener('install', (e) => {
