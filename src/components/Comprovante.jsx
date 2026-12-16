@@ -100,29 +100,42 @@ async function desenhar(estilo, info) {
     ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText('Banco fictício · projeto de portfólio', 80, H - 70)
     ctx.textAlign = 'right'; ctx.fillStyle = LIMA; ctx.font = I(600, 24); ctx.fillText('aurora-fictitious-bank.vercel.app', W - 80, H - 70)
   } else {
-    const TINTA = '#111111', CINZA = '#8A8A86', LINHA = '#E4E3DC'
-    ctx.fillStyle = '#F7F6F1'; ctx.fillRect(0, 0, W, H)
-    const M = 96, R = W - M
+    const TINTA = '#111111', CINZA = '#8A8A86', LINHA = '#E4E3DC', PAPEL = '#FBFAF6'
+    // fundo + papel com borda serrilhada embaixo
+    ctx.fillStyle = '#E7E5DD'; ctx.fillRect(0, 0, W, H)
+    const PX = 44, PT = 44, PB = H - 70, Z = 22
+    const papel = () => {
+      ctx.beginPath(); ctx.moveTo(PX, PT); ctx.lineTo(W - PX, PT); ctx.lineTo(W - PX, PB)
+      for (let x = W - PX; x > PX; x -= Z * 2) { ctx.lineTo(x - Z, PB + Z); ctx.lineTo(Math.max(PX, x - Z * 2), PB) }
+      ctx.closePath()
+    }
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; papel(); ctx.fillStyle = PAPEL; ctx.fill(); ctx.restore()
+    const lume = await carregar(BASE + 'capi/smug.webp')
+    const M = 110, R = W - M
     // topo
-    ctx.textAlign = 'left'; ctx.fillStyle = TINTA; ctx.font = T(800, 46); ctx.fillText('Aurora', M, 140)
-    ctx.fillStyle = '#9BCB2E'; ctx.beginPath(); ctx.arc(M + ctx.measureText('Aurora').width + 16, 128, 9, 0, 7); ctx.fill()
-    ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 26); ctx.fillText('Comprovante de Pix', R, 136)
+    ctx.textAlign = 'left'; ctx.fillStyle = TINTA; ctx.font = T(800, 46); ctx.fillText('Aurora', M, 150)
+    ctx.fillStyle = '#9BCB2E'; ctx.beginPath(); ctx.arc(M + ctx.measureText('Aurora').width + 16, 138, 9, 0, 7); ctx.fill()
+    ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 26); ctx.fillText('Comprovante de Pix', R, 146)
 
-    // valor
+    // valor: inteiro em tinta, centavos menores em cinza
     ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(600, 22); ctx.fillText('VALOR ENVIADO', M, 300)
-    let px = 148; ctx.font = T(700, px)
-    while (ctx.measureText(brl(info.cents)).width > R - M && px > 60) { px -= 6; ctx.font = T(700, px) }
-    ctx.fillStyle = TINTA; ctx.fillText(brl(info.cents), M - 6, 300 + px * 0.95)
+    const [inteiro, cent] = brl(info.cents).split(',')
+    let px = 150, iw, cw2
+    do { ctx.font = T(700, px); iw = ctx.measureText(inteiro).width; ctx.font = T(700, px * 0.5); cw2 = ctx.measureText(',' + cent).width; px -= 6 } while (iw + cw2 > R - M && px > 60)
+    px += 6
+    const vy = 300 + px * 0.95
+    ctx.fillStyle = TINTA; ctx.font = T(700, px); ctx.fillText(inteiro, M - 6, vy)
+    ctx.fillStyle = CINZA; ctx.font = T(700, px * 0.5); ctx.fillText(',' + cent, M - 6 + iw + 4, vy)
     // selo de status
-    const sy = 300 + px * 0.95 + 46
+    const sy = vy + 46
     ctx.font = I(600, 24); const st = 'Concluído', stw = ctx.measureText(st).width + 70
     caixa(ctx, M, sy, stw, 48, 24); ctx.fillStyle = '#EAF6CF'; ctx.fill()
     ctx.fillStyle = '#4C6B0E'; ctx.beginPath(); ctx.arc(M + 26, sy + 24, 6, 0, 7); ctx.fill(); ctx.fillText(st, M + 44, sy + 32)
     ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText(info.data, R, sy + 32)
 
-    // detalhes: rótulo à esquerda, valor à direita
+    // detalhes
     const rows = [['De', info.de], ['Para', info.para], ['Chave Pix', mascarar(info.chave)], ['Instituição', info.banco], ['ID da transação', info.id]]
-    const top = sy + 130, RH = (H - 200 - top) / rows.length
+    const top = sy + 120, fim = PB - 200, RH = (fim - top) / rows.length
     ctx.fillStyle = TINTA; ctx.fillRect(M, top - 2, R - M, 3)
     rows.forEach(([rot, val], i) => {
       const y = top + i * RH, mid = y + RH / 2 + 10
@@ -132,11 +145,15 @@ async function desenhar(estilo, info) {
       ctx.fillText(cortar(ctx, val, (R - M) * 0.62), R, mid)
       if (i < rows.length - 1) { ctx.fillStyle = LINHA; ctx.fillRect(M, y + RH, R - M, 2) }
     })
-    ctx.fillStyle = TINTA; ctx.fillRect(M, top + rows.length * RH, R - M, 3)
+    ctx.fillStyle = TINTA; ctx.fillRect(M, fim, R - M, 3)
 
-    // rodapé
-    ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 22); ctx.fillText('Banco fictício · sem valor real', M, H - 96)
-    ctx.textAlign = 'right'; ctx.fillStyle = TINTA; ctx.font = I(600, 22); ctx.fillText('aurora-fictitious-bank.vercel.app', R, H - 96)
+    // rodapé com a Lume em marca d'água
+    ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 22)
+    ctx.fillText('Banco fictício · sem valor real', M, fim + 92)
+    ctx.fillStyle = TINTA; ctx.font = I(600, 22); ctx.fillText('aurora-fictitious-bank.vercel.app', M, fim + 128)
+    const lw = 120, lh = lume.height * (lw / lume.width)
+    ctx.save(); ctx.globalAlpha = 0.28; ctx.filter = 'grayscale(1) contrast(1.1)'
+    ctx.drawImage(lume, R - lw + 10, fim + 150 - lh, lw, lh); ctx.restore()
   }
   return c
 }
