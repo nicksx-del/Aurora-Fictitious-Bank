@@ -100,23 +100,43 @@ async function desenhar(estilo, info) {
     ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText('Banco fictício · projeto de portfólio', 80, H - 70)
     ctx.textAlign = 'right'; ctx.fillStyle = LIMA; ctx.font = I(600, 24); ctx.fillText('aurora-fictitious-bank.vercel.app', W - 80, H - 70)
   } else {
-    ctx.fillStyle = '#FAFAF7'; ctx.fillRect(0, 0, W, H)
-    ctx.fillStyle = '#111'; ctx.textAlign = 'left'
-    ctx.font = T(800, 52); ctx.fillText('Aurora', 96, 150)
-    ctx.fillStyle = '#9BCB2E'; ctx.beginPath(); ctx.arc(96 + ctx.measureText('Aurora').width + 18, 136, 10, 0, 7); ctx.fill()
-    ctx.fillStyle = '#6B6B6B'; ctx.font = I(500, 30); ctx.fillText('Comprovante de transferência Pix', 96, 300)
-    ctx.fillStyle = '#111'; ctx.font = T(700, 132); ctx.fillText(brl(info.cents), 90, 450)
-    caixa(ctx, 96, 490, 330, 56, 28); ctx.fillStyle = '#EEF8D6'; ctx.fill()
-    ctx.fillStyle = '#4C6B0E'; ctx.font = I(600, 26); ctx.fillText('✓  Transferência concluída', 122, 527)
-    ctx.fillStyle = '#111'; ctx.fillRect(96, 600, W - 192, 3)
-    linhas.forEach(([a, b], i) => {
-      const y = 710 + i * 120
-      ctx.textAlign = 'left'; ctx.fillStyle = '#8A8A8A'; ctx.font = I(500, 26); ctx.fillText(a.toUpperCase(), 96, y)
-      ctx.fillStyle = '#111'; ctx.font = I(600, 36); ctx.fillText(cortar(ctx, b, W - 192), 96, y + 50)
-      ctx.fillStyle = '#E6E6E0'; ctx.fillRect(96, y + 80, W - 192, 2)
+    const TINTA = '#111111', CINZA = '#8A8A86', LINHA = '#E4E3DC'
+    ctx.fillStyle = '#F7F6F1'; ctx.fillRect(0, 0, W, H)
+    const M = 96, R = W - M
+    // topo
+    ctx.textAlign = 'left'; ctx.fillStyle = TINTA; ctx.font = T(800, 46); ctx.fillText('Aurora', M, 140)
+    ctx.fillStyle = '#9BCB2E'; ctx.beginPath(); ctx.arc(M + ctx.measureText('Aurora').width + 16, 128, 9, 0, 7); ctx.fill()
+    ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 26); ctx.fillText('Comprovante de Pix', R, 136)
+
+    // valor
+    ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(600, 22); ctx.fillText('VALOR ENVIADO', M, 300)
+    let px = 148; ctx.font = T(700, px)
+    while (ctx.measureText(brl(info.cents)).width > R - M && px > 60) { px -= 6; ctx.font = T(700, px) }
+    ctx.fillStyle = TINTA; ctx.fillText(brl(info.cents), M - 6, 300 + px * 0.95)
+    // selo de status
+    const sy = 300 + px * 0.95 + 46
+    ctx.font = I(600, 24); const st = 'Concluído', stw = ctx.measureText(st).width + 70
+    caixa(ctx, M, sy, stw, 48, 24); ctx.fillStyle = '#EAF6CF'; ctx.fill()
+    ctx.fillStyle = '#4C6B0E'; ctx.beginPath(); ctx.arc(M + 26, sy + 24, 6, 0, 7); ctx.fill(); ctx.fillText(st, M + 44, sy + 32)
+    ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText(info.data, R, sy + 32)
+
+    // detalhes: rótulo à esquerda, valor à direita
+    const rows = [['De', info.de], ['Para', info.para], ['Chave Pix', mascarar(info.chave)], ['Instituição', info.banco], ['ID da transação', info.id]]
+    const top = sy + 130, RH = (H - 200 - top) / rows.length
+    ctx.fillStyle = TINTA; ctx.fillRect(M, top - 2, R - M, 3)
+    rows.forEach(([rot, val], i) => {
+      const y = top + i * RH, mid = y + RH / 2 + 10
+      ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 28); ctx.fillText(rot, M, mid)
+      ctx.textAlign = 'right'; ctx.fillStyle = TINTA
+      ctx.font = rot.startsWith('ID') ? '500 28px ui-monospace, "DejaVu Sans Mono", monospace' : I(600, 32)
+      ctx.fillText(cortar(ctx, val, (R - M) * 0.62), R, mid)
+      if (i < rows.length - 1) { ctx.fillStyle = LINHA; ctx.fillRect(M, y + RH, R - M, 2) }
     })
-    ctx.fillStyle = '#8A8A8A'; ctx.font = I(500, 24)
-    ctx.fillText('Banco fictício, sem valor real · projeto de portfólio', 96, H - 80)
+    ctx.fillStyle = TINTA; ctx.fillRect(M, top + rows.length * RH, R - M, 3)
+
+    // rodapé
+    ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(500, 22); ctx.fillText('Banco fictício · sem valor real', M, H - 96)
+    ctx.textAlign = 'right'; ctx.fillStyle = TINTA; ctx.font = I(600, 22); ctx.fillText('aurora-fictitious-bank.vercel.app', R, H - 96)
   }
   return c
 }
