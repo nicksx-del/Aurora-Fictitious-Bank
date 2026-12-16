@@ -67,58 +67,22 @@ Print parado não mostra a parte mais legal: quase tudo no Aurora responde ao de
 
 ## ✨ O que dá pra fazer
 
-<img src="docs/inicio.webp" align="right" width="230" />
+<table align="center">
+  <tr>
+    <td><img src="docs/card-inicio.webp" width="380" alt="Início" /></td>
+    <td><img src="docs/card-pix.webp" width="380" alt="Pix" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/card-cartoes.webp" width="380" alt="Cartões" /></td>
+    <td><img src="docs/card-gastos.webp" width="380" alt="Gastos" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/card-cofrinhos.webp" width="380" alt="Cofrinhos" /></td>
+    <td><img src="docs/card-extrato.webp" width="380" alt="Extrato" /></td>
+  </tr>
+</table>
 
-### 🏠 Início
-Ela te cumprimenta de um jeito diferente de manhã, à tarde e à noite. Tem stories para tocar, o gráfico do saldo dos últimos 30 dias (dá para arrastar o dedo por ele), as contas que vencem em breve e atalhos que você organiza do seu jeito.
-
-### ⚡ Pix
-Segure o botão do meio da barra e arraste até a opção que quiser: **pagar**, **ler QR Code**, **cobrar** ou **colar chave**. É só soltar que abre. O leitor de QR entende o código do Pix e já preenche a chave e o valor.
-
-<br clear="right" />
-
-<img src="docs/cartoes.webp" align="left" width="230" />
-
-### 💳 Cartões
-Os cartões ficam empilhados como numa carteira, e você arrasta para trocar. Tocando em um, aparecem o número, a validade e o CVV, com botão de copiar. Também dá para criar um cartão estampado com a Lume.
-
-Quando você **congela** um cartão, aparecem uns pingentes de gelo nos cantos. Você escolhe quando ele descongela, vê as compras que foram barradas e pode bloquear só uma parte: compras online, aproximação ou saque.
-
-<br clear="left" />
-
-<img src="docs/gastos.webp" align="right" width="230" />
-
-### 📊 Gastos
-A rosca gira com o dedo, os valores rolam como num odômetro e você troca de mês arrastando a tela para o lado. Tocando em uma categoria, ela se abre com as compras e um limite que você mesmo define.
-
-O app separa sozinho o que é **gasto fixo** (aquilo que se repete todo mês) do que é variável. E a Lume sempre dá a opinião dela sobre como foi o mês.
-
-<br clear="right" />
-
-<img src="docs/cofrinhos.webp" align="left" width="230" />
-
-### 🐷 Cofrinhos
-Para guardar dinheiro, você **arrasta a moeda até o porquinho**. Ele é de vidro e vai enchendo, e o humor dele muda com a meta:
-
-<p>
-<img src="public/capi/pv-triste.webp" width="70" />
-<img src="public/capi/pv-ok.webp" width="70" />
-<img src="public/capi/pv-feliz.webp" width="70" />
-<img src="public/capi/pv-euforico.webp" width="70" />
-</p>
-
-E se você chacoalhar o celular, as moedas chacoalham junto.
-
-<br clear="left" />
-
-### 🧾 E mais um pouco
-- Extrato dividido por dia, com resumo do mês e exportação em CSV
-- Modo escuro com uma cor só (verde-limão) e modo claro em roxo
-- Barra de navegação flutuante, com um recorte para o Pix e ícones animados
-- Login em que a Lume reage ao que você digita, além de "lembrar de mim" e biometria simulada
-- Uma página 404 para quem se perder:
-
-<p align="center"><img src="public/capi/404.webp" width="300" alt="404 com a Lume" /></p>
+<p align="center"><sub>Também tem modo claro, login em que a Lume reage ao que você digita, aviso para quem abre no computador e uma 404 caprichada.</sub></p>
 
 ---
 
