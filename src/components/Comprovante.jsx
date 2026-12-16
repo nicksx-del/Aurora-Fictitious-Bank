@@ -52,7 +52,7 @@ async function desenhar(estilo, info) {
       if (i < 5) { ctx.fillStyle = '#EEEAF7'; ctx.fillRect(120, y + 34, W - 240, 2) }
     })
     ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = I(500, 30)
-    ctx.fillText('A Lume conferiu tudo. Pode ficar tranquilo.', W / 2, y0 + ch + 70)
+    ctx.fillText('A Lume conferiu tudo. Pode ficar tranquilo.', W / 2, y0 + ch + 52)
     const gw = 230, gh = logo.height * (gw / logo.width)
     ctx.drawImage(logo, (W - gw) / 2, H - 110 - gh, gw, gh)
     ctx.font = I(500, 24); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('Banco fictício · projeto de portfólio', W / 2, H - 50)
