@@ -16,6 +16,7 @@ const CONTATOS = [
   { nome: 'Júlia Ramos', ini: 'JR', chave: '(35) 99812-4471', banco: 'Banco Fictício S.A.' },
   { nome: 'Academia Ponto Fit', ini: 'PF', chave: '12.345.678/0001-90', banco: 'Cooperativa Exemplo', cat: 'Academia' },
 ]
+const PIX = import.meta.env.BASE_URL + 'pix-simbolo.png'
 const TITULOS = ['Para quem?', 'Quanto?', 'Revise o Pix', 'Comprovante']
 const titulo = (p) => (p < 0 ? 'Pix' : TITULOS[p])
 
@@ -53,6 +54,11 @@ export default function Pix() {
     setChave(t); setDest(null); setPasso(0)
   }
 
+  const pixTx = data.tx.filter((t) => /pix/i.test(t.info || ''))
+  const ultimos = [...pixTx].sort((x, y) => new Date(y.data) - new Date(x.data)).slice(0, 4)
+  const dia = new Date().toDateString()
+  const hoje = pixTx.filter((t) => new Date(t.data).toDateString() === dia).reduce((a, t) => (t.cents > 0 ? { ...a, entrou: a.entrou + t.cents } : { ...a, saiu: a.saiu - t.cents }), { entrou: 0, saiu: 0 })
+
   const k = chave.trim()
   const tipo = tipoChave(k)
   const d = dest || { nome: 'Destinatário da chave', ini: '?', banco: k }
@@ -85,34 +91,45 @@ export default function Pix() {
       {passo === -1 && (
         <div className="entra stack grow gap18 pixhub">
           <section className="pixhub-saldo">
-            <span className="stack" style={{ gap: 4 }}>
-              <span className="muted" style={{ fontSize: 13 }}>Disponível para Pix</span>
-              <b className="num">{brl(saldo)}</b>
-            </span>
-            <Lume mood="dinheiro" size={84} />
+            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+              <span className="stack" style={{ gap: 6 }}>
+                <span className="pixhub-tag"><img src={PIX} alt="" width="14" height="14" />Área Pix</span>
+                <span className="muted" style={{ fontSize: 13 }}>Disponível para transferir</span>
+                <b className="num">{brl(saldo)}</b>
+              </span>
+              <Lume mood="dinheiro" size={92} />
+            </div>
+            <div className="pixhub-mini">
+              <span><em>Enviado hoje</em><b>{brl(hoje.saiu)}</b></span>
+              <span><em>Recebido hoje</em><b className="pos">{brl(hoje.entrou)}</b></span>
+              <span><em>Limite noturno</em><b>R$ 1.000</b></span>
+            </div>
           </section>
 
           <button type="button" className="pixhub-main" onClick={() => { setChave(''); setDest(null); setPasso(0) }}>
-            <span className="pixhub-ic"><Icon n="pix" size={26} sw={2.2} /></span>
-            <span className="stack" style={{ gap: 2, textAlign: 'left' }}><b>Transferir</b><span>Para chave, contato ou QR</span></span>
-            <Icon n="prox" size={20} />
+            <span className="pixhub-logo"><img src={PIX} alt="" width="30" height="30" /></span>
+            <span className="stack" style={{ gap: 2, textAlign: 'left' }}><b>Transferir</b><span>Para chave, contato ou QR Code</span></span>
+            <Icon n="prox" size={22} sw={2.4} />
           </button>
 
           <div className="pixhub-grid">
             {[['Receber', 'Sua chave para cobrar', 'salario', () => setCobrar(true)],
               ['Ler QR Code', 'Aponte a câmera', 'qr', () => setScan(true)],
               ['Copia e cola', 'Cole o código do Pix', 'extrato', colar],
-              ['Minhas chaves', 'Chave cadastrada', 'cadeado', () => setCobrar(true)]].map(([t, sub, ic, fn]) => (
-              <button key={t} type="button" className="pixhub-op" onClick={fn}>
+              ['Minhas chaves', '1 chave cadastrada', 'cadeado', () => setCobrar(true)]].map(([t, sub, ic, fn], i) => (
+              <button key={t} type="button" className="pixhub-op" style={{ '--i': i }} onClick={fn}>
                 <span className="pixhub-ic sm"><Icon n={ic} size={20} sw={2} /></span>
                 <b>{t}</b><span>{sub}</span>
               </button>
             ))}
           </div>
 
-          <div className="stack" style={{ gap: 10 }}>
+          <div className="stack" style={{ gap: 12 }}>
             <h2 className="pixhub-h">Enviar de novo</h2>
             <div className="pixhub-recentes">
+              <button type="button" onClick={() => { setChave(''); setDest(null); setPasso(0) }}>
+                <span className="avatar novo"><Icon n="mais" size={22} sw={2.4} /></span><span>Novo</span>
+              </button>
               {CONTATOS.map((c) => (
                 <button key={c.chave} type="button" onClick={() => { setChave(c.chave); setDest(c); setPasso(1) }}>
                   <span className="avatar">{c.ini}</span><span>{c.nome.split(' ')[0]}</span>
@@ -121,7 +138,22 @@ export default function Pix() {
             </div>
           </div>
 
-          <p className="pixhub-dica"><Lume mood="ideia" size={40} /> Dica: segure o botão do Pix na barra de baixo para abrir esses atalhos de qualquer tela.</p>
+          {ultimos.length > 0 && (
+            <div className="stack" style={{ gap: 6 }}>
+              <h2 className="pixhub-h">Últimos Pix</h2>
+              <ul className="pixhub-lista">
+                {ultimos.map((t) => (
+                  <li key={t.id}>
+                    <span className="avatar">{t.nome.split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('')}</span>
+                    <span className="stack" style={{ gap: 2, minWidth: 0 }}><b>{t.nome}</b><em>{t.info} · {new Date(t.data).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })}</em></span>
+                    <b className={'num ' + (t.cents > 0 ? 'pos' : '')}>{t.cents > 0 ? '+ ' : '− '}{brl(Math.abs(t.cents))}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <p className="pixhub-dica"><Lume mood="ideia" size={40} /> Segure o botão do Pix na barra de baixo para abrir esses atalhos de qualquer tela.</p>
         </div>
       )}
       {cobrar && createPortal(<Cobrar nome={data.user.nome} fechar={() => setCobrar(false)} />, document.body)}
