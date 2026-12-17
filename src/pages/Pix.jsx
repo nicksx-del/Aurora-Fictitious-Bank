@@ -10,6 +10,7 @@ import Lume, { Confetti } from '../components/Lume.jsx'
 import Comprovante from '../components/Comprovante.jsx'
 import { Cobrar, Scanner } from '../components/TabBar.jsx'
 import Icon from '../icons.jsx'
+import { lerColado, tipoChave } from '../pixqr.js'
 
 const CONTATOS = [
   { nome: 'Lucas Martins', ini: 'LM', chave: 'lucas.m@email.com', banco: 'Banco Aurora' },
@@ -19,16 +20,6 @@ const CONTATOS = [
 const PIX = import.meta.env.BASE_URL + 'pix-simbolo.png'
 const TITULOS = ['Para quem?', 'Quanto?', 'Revise o Pix', 'Comprovante']
 const titulo = (p) => (p < 0 ? 'Pix' : TITULOS[p])
-
-export function tipoChave(k) {
-  const dig = k.replace(/\D/g, '')
-  if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(k)) return 'E-mail'
-  if (dig.length === 14 && /[./]/.test(k)) return 'CNPJ'
-  if (dig.length === 11 && /[.-]/.test(k) && !/[()]/.test(k)) return 'CPF'
-  if (dig.length >= 10 && dig.length <= 11) return 'Celular'
-  if (/^[0-9a-f-]{32,36}$/i.test(k)) return 'Chave aleatória'
-  return null
-}
 
 export default function Pix() {
   const { data, run } = useBank()
@@ -50,8 +41,9 @@ export default function Pix() {
   useEffect(() => { if (state?.chave) { setChave(state.chave); setCents(state.cents || 0); setDest(null); setPasso(0); setScan(false) } }, [state])
   const colar = async () => {
     let t = ''
-    try { t = (await navigator.clipboard.readText()).trim().slice(0, 80) } catch { /* sem permissão: abre vazio */ }
-    setChave(t); setDest(null); setPasso(0)
+    try { t = await navigator.clipboard.readText() } catch { /* sem permissão: abre vazio */ }
+    const lido = lerColado(t)
+    setChave(lido.chave); setCents(lido.cents); setDest(null); setPasso(0)
   }
 
   const pixTx = data.tx.filter((t) => /pix/i.test(t.info || ''))
@@ -79,7 +71,7 @@ export default function Pix() {
   return (
     <main className="page narrow" style={{ gap: 22 }}>
       <header className="row gap12">
-        {passo === -1 || passo === 3 ? <Back to="/" label="Voltar ao início" /> : <Back onClick={() => setPasso(passo - 1)} />}
+        {passo === -1 || passo === 3 ? <Back to="/" label="Voltar ao início" /> : <Back onClick={() => { if (passo === 0) setCents(0); setPasso(passo - 1) }} />}
         <h1 className="title sm">{titulo(passo)}</h1>
       </header>
       {passo >= 0 && passo < 3 && (

@@ -1,5 +1,5 @@
 // Service worker do Aurora: abre sem internet e carrega rápido depois da primeira visita.
-const CACHE = 'aurora-v7'
+const CACHE = 'aurora-v8' // mude ao trocar uma imagem mantendo o nome: elas vêm do cache primeiro
 const BASE = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/favicon.png']
 
 self.addEventListener('install', (e) => {
@@ -18,7 +18,13 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()))
 })
 
-const guarda = (req, res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res }
+// clona antes de devolver: depois que a página lê a resposta, não dá mais para copiar
+// arquivo que não existe volta como index.html (vercel.json): esse não pode ser guardado no lugar dele
+const guarda = (req, res) => {
+  const html = res.headers.get('content-type')?.includes('text/html')
+  if (res.ok && (req === '/' || !html)) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)) }
+  return res
+}
 
 self.addEventListener('fetch', (e) => {
   const req = e.request

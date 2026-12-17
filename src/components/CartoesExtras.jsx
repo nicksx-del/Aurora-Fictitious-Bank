@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { brl } from '../format.js'
 import Icon from '../icons.jsx'
 import Lume from './Lume.jsx'
+import { CODIGO_FATURA } from '../pixqr.js'
 
 // shortcut: fatura e limite fixos (mesmos R$ 340 das "Próximas contas"); vêm do back-end quando existir GET /cards/:id/invoice
 const FATURA = 34000, LIMITE = 100000, FECHA = 20
@@ -40,16 +41,15 @@ export function Fatura() {
 }
 
 function PagarFatura({ fechar }) {
-  const codigo = '00020126580014BR.GOV.BCB.PIX0136aurora-fatura-exemplo5204000053039865406340.005802BR5913BANCO AURORA6009SAO PAULO' // fictício
   const [ok, setOk] = useState(false)
-  const copiar = async () => { try { await navigator.clipboard.writeText(codigo); setOk(true); setTimeout(() => setOk(false), 1500) } catch { /* sem permissão */ } }
+  const copiar = async () => { try { await navigator.clipboard.writeText(CODIGO_FATURA); setOk(true); setTimeout(() => setOk(false), 1500) } catch { /* sem permissão */ } }
   return (
     <div className="pixmenu-fundo escuro" onClick={fechar}>
       <div className="cobrar" role="dialog" aria-modal="true" aria-label="Pagar fatura" onClick={(e) => e.stopPropagation()}>
         <i className="grab" />
         <b style={{ fontSize: 18 }}>Pagar fatura de {brl(FATURA)}</b>
         <span className="muted" style={{ fontSize: 14 }}>Copie o código Pix e pague pelo app do seu banco, ou pela Área Pix daqui.</span>
-        <div className="linhad"><span className="stack" style={{ gap: 2, minWidth: 0 }}><em>Pix copia e cola</em><b style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{codigo}</b></span>
+        <div className="linhad"><span className="stack" style={{ gap: 2, minWidth: 0 }}><em>Pix copia e cola</em><b style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{CODIGO_FATURA}</b></span>
           <button type="button" className="copiar" onClick={copiar}>{ok ? 'Copiado ✓' : 'Copiar'}</button></div>
         <span className="muted" style={{ fontSize: 12 }}>Código fictício, projeto de portfólio.</span>
         <button type="button" className="btn" onClick={fechar}>Pronto</button>
