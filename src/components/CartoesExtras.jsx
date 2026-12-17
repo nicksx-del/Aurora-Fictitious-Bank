@@ -6,7 +6,7 @@ import Lume from './Lume.jsx'
 import { CODIGO_FATURA } from '../pixqr.js'
 
 // shortcut: fatura e limite fixos (mesmos R$ 340 das "Próximas contas"); vêm do back-end quando existir GET /cards/:id/invoice
-const FATURA = 34000, LIMITE = 100000, FECHA = 20
+const FATURA = 34000, LIMITE = 100000, VENCE = 20
 const CASHBACK = 0.01, RESGATE = 1000
 
 const diasAte = (dia) => {
@@ -17,14 +17,14 @@ const doCartao = (t) => t.cents < 0 && /d[ée]bito|cr[ée]dito/i.test(t.info || 
 
 export function Fatura() {
   const [pagar, setPagar] = useState(false)
-  const pct = Math.round((FATURA / LIMITE) * 100), dias = diasAte(FECHA)
+  const pct = Math.round((FATURA / LIMITE) * 100), dias = diasAte(VENCE)
   return (
     <section className="cx-fatura">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <span className="stack" style={{ gap: 4 }}>
           <span className="cx-tag"><i />Fatura aberta</span>
           <b className="cx-valor num">{brl(FATURA)}</b>
-          <span className="muted" style={{ fontSize: 13 }}>{dias === 0 ? 'Fecha hoje' : `Fecha em ${dias} ${dias === 1 ? 'dia' : 'dias'}`} · vence dia {FECHA}</span>
+          <span className="muted" style={{ fontSize: 13 }}>{dias === 0 ? 'Vence hoje' : `Vence em ${dias} ${dias === 1 ? 'dia' : 'dias'}`} · dia {VENCE}</span>
         </span>
         <button type="button" className="cx-pagar" onClick={() => setPagar(true)}>Pagar</button>
       </div>

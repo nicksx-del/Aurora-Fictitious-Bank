@@ -7,7 +7,7 @@ import Lume, { Confetti, Estrelas } from '../components/Lume.jsx'
 
 // o que a capivara faz e fala em cada momento do login
 const FALAS = {
-  oi: ['smug', 'Oi! Eu sou o Lume. Bora entrar?'],
+  oi: ['smug', 'Oi! Eu sou a Lume. Bora entrar?'],
   cpf: ['analista', 'Deixa eu conferir esse CPF…'],
   cpfok: ['aprovado', 'CPF certinho. Agora a senha.'],
   senha: ['olhos', 'Prometo não espiar a senha.'],
@@ -75,7 +75,7 @@ export default function Login() {
       <aside className="brand" aria-hidden="true">
         <img src={LOGO} alt="" />
         <div><h2>Um novo começo para o seu dinheiro.</h2><p>Pix, cartões e cofrinhos num só lugar. Projeto de portfólio: banco fictício, sem dinheiro real.</p></div>
-        <div className="lumefala"><Lume mood="smug" size={170} /><p>Oi, eu sou o Lume. Cuido do seu dinheiro como se fosse meu. Como é fictício, fica fácil.</p></div>
+        <div className="lumefala"><Lume mood="smug" size={170} /><p>Oi, eu sou a Lume. Cuido do seu dinheiro como se fosse meu. Como é fictício, fica fácil.</p></div>
         <Estrelas />
       </aside>
       <form className={'page surge lg-form' + (fase === 'erro' ? ' treme' : '')} onSubmit={entrar} noValidate>
@@ -111,13 +111,15 @@ export default function Login() {
         </div>
 
         <button type="submit" className="btn" disabled={!!fase}>{fase === 'ok' ? 'Entrando…' : 'Entrar'}</button>
+        <div className="lg-ou"><span>ou entre com</span></div>
+        <div className="lg-outros">
         <button type="button" className={'btn sec lg-bio' + (fase === 'bio' ? ' lendo' : '')} onClick={biometria} disabled={!!fase && fase !== 'bio'}>
-          <span className="lg-dig"><Icon n="digital" size={22} /><i /></span>{fase === 'bio' ? 'Lendo digital…' : 'Entrar com biometria'}
+          <span className="lg-dig"><Icon n="digital" size={22} /><i /></span>{fase === 'bio' ? 'Lendo digital…' : 'Biometria'}
         </button>
-        <div className="lg-ou"><span>ou</span></div>
         <button type="button" className="btn sec lg-google" disabled={!!fase} onClick={() => entrar(null, '123.456.789-09', '1234')}>
-          <img className="lg-g" src={import.meta.env.BASE_URL + 'google-g.png'} alt="" width="22" height="22" />Continuar com Google
+          <img className="lg-g" src={import.meta.env.BASE_URL + 'google-g.png'} alt="" width="22" height="22" />Google
         </button>
+        </div>
         <p className="muted" style={{ textAlign: 'center', margin: 0, fontSize: 12.5 }}>
           Projeto de portfólio. Banco fictício, sem dinheiro real. Use qualquer CPF com 11 dígitos e senha com 4+ caracteres.
         </p>

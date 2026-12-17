@@ -7,30 +7,7 @@ import Icon from '../icons.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
 import Lume from '../components/Lume.jsx'
 import useCount from '../useCount.js'
-import { Saudacao, Stories, useStories, SaldoGrafico, Atalhos, ProximasContas, CofrinhosDestaque } from '../components/InicioExtras.jsx'
-
-const DICAS = [
-  'Separar um pouco logo que o salário cai funciona melhor que guardar o que sobra no fim do mês.',
-  'Revise as assinaturas no extrato: as pequenas somam rápido.',
-  'Cofrinho com data de meta tende a ser cumprido mais vezes que um sem prazo.',
-  'Antes de uma compra grande, espere 24 horas. Se ainda fizer sentido, compre.',
-  'Bloqueie o cartão pelo app se não estiver usando. Desbloquear leva um toque.',
-]
-const hoje = new Date().toDateString()
-const dicaFechada = () => { try { return localStorage.getItem('aurora.dica') === hoje } catch { return false } }
-
-function Dica() {
-  const [fechada, setFechada] = useState(dicaFechada)
-  if (fechada) return null
-  const fechar = () => { try { localStorage.setItem('aurora.dica', hoje) } catch { /* sem storage */ } setFechada(true) }
-  return (
-    <aside className="dica" aria-label="Dica do dia">
-      <Lume mood="ideia" size={64} />
-      <div className="stack" style={{ gap: 2 }}><b>Dica do dia</b><span>{DICAS[new Date().getDate() % DICAS.length]}</span></div>
-      <button type="button" className="x" onClick={fechar} aria-label="Fechar dica"><Icon n="x" size={16} /></button>
-    </aside>
-  )
-}
+import { Saudacao, Stories, useStories, SaldoGrafico, Atalhos, ProximasContas } from '../components/InicioExtras.jsx'
 
 // convite para instalar como app (só aparece quando o navegador permite e o app ainda não foi instalado)
 function Instalar() {
@@ -82,7 +59,7 @@ function Valor({ texto }) {
 export default function Inicio() {
   const { data, ocultar, setOcultar, logout } = useBank()
   const { user, saldo, tx, cartoes, cofrinhos } = data
-  const stories = useStories({ tx, cofrinhos })
+  const stories = useStories({ tx, cofrinhos, ocultar })
   const mes = monthKeyOf(new Date())
   const doMes = tx.filter((x) => x.data.startsWith(mes) && x.icon !== 'cofre')
   const entradas = doMes.filter((x) => x.cents > 0).reduce((a, x) => a + x.cents, 0)
@@ -95,17 +72,18 @@ export default function Inicio() {
   const gasto = (k) => -tx.filter((x) => x.cents < 0 && x.cat && x.data.startsWith(k)).reduce((a, x) => a + x.cents, 0)
   const g = gasto(mes), gp = gasto(prev)
   const dif = gp ? Math.round((1 - g / gp) * 100) : 0
-  const mesLonge = new Date().toLocaleDateString('pt-BR', { month: 'long' })
   const prevLonge = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1).toLocaleDateString('pt-BR', { month: 'long' })
-  const dica = !gp ? ['smug', 'Seu primeiro mês por aqui. Vou ficar de olho nos números.']
+  // a Lume reage ao saldo e aos gastos; sem nada a dizer, vale a frase da hora do dia
+  const reacao = saldo < 10000 ? ['susto', 'Saldo baixinho. Vamos com calma hoje?']
+    : !gp ? null
     : dif >= 5 ? ['rei', `Você gastou ${dif}% menos que em ${prevLonge}. Tá bonito, hein?`]
     : dif <= -5 ? ['compras', `Gastos ${-dif}% acima de ${prevLonge}. Respira: dá pra ajustar até o fim do mês.`]
-    : ['analista', 'Gastos no ritmo do mês passado. Sem sustos por aqui.']
+    : null
 
   return (
     <main className="page has-tabs">
       <header className="row gap12">
-        <div className="grow"><Saudacao nome={user.nome} /></div>
+        <div className="grow"><Saudacao nome={user.nome} reacao={reacao} /></div>
         <span className="row gap8 mobonly">
           <ThemeToggle />
           <button type="button" className="circle glass" onClick={logout} aria-label="Sair da conta"><Icon n="sair" /></button>
@@ -131,12 +109,11 @@ export default function Inicio() {
 
           <Atalhos />
           <Instalar />
-          <Dica />
 
           <section aria-labelledby="cards" className="stack gap10">
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <h2 id="cards" className="sec">Meus cartões</h2>
-              <Link to="/cartoes" style={{ fontSize: 14, fontWeight: 600 }}>Ver todos</Link>
+              <Link to="/cartoes" className="vertodos">Ver todos</Link>
             </div>
             <div className="mcards">
               {cartoes.map((x) => (
@@ -156,22 +133,13 @@ export default function Inicio() {
         </div>
 
         <div className="stack surge" style={{ gap: 20 }}>
-          <Link to="/gastos" className="banner" aria-label={`Ver gastos de ${mesLonge}`}>
-            <span className="stack grow" style={{ gap: 4 }}>
-              <span className="big num">{gp > 0 ? `${Math.abs(dif)}% ${dif >= 0 ? '↓' : '↑'}` : m(brl(g))}</span>
-              <span style={{ fontSize: 13, lineHeight: 1.4 }}>{dica[1]}</span>
-            </span>
-            <Lume mood={dica[0]} size={108} />
-          </Link>
-
           <ProximasContas tx={tx} />
-          <CofrinhosDestaque cofrinhos={cofrinhos} />
 
           <section aria-labelledby="recentes" className="sheet">
             <span className="grab" aria-hidden="true" />
             <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
               <h2 id="recentes" className="sec">Últimas transações</h2>
-              <Link to="/extrato" style={{ fontSize: 14, fontWeight: 600 }}>Ver tudo</Link>
+              <Link to="/extrato" className="vertodos">Ver tudo</Link>
             </div>
             {tx.slice(0, 4).map((x) => (
               <div className="item sep" key={x.id}>
