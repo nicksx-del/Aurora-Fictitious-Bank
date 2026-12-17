@@ -124,6 +124,7 @@ export default function Cofrinhos() {
                   if (!c.moveu) { mover(c.v); navigator.vibrate?.(10) } else if (arrasto?.sobre) mover(c.v)
                   setArrasto(null)
                 }}
+                onClick={(e) => { if (e.detail === 0) mover(v) }} // só teclado e leitor de tela; toque e mouse passam pelo onPointerUp
                 onPointerCancel={() => { ini.current = null; setArrasto(null) }}>
                 <span className="coin"><i>R$</i><b>{v / 100}</b></span>
               </button>

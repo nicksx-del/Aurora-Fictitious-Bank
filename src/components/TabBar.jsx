@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useBank } from '../store.jsx'
 import Icon from '../icons.jsx'
-import { chaveDoQr } from '../pixqr.js'
+import { chaveDoQr, lerColado } from '../pixqr.js'
 
 const ITENS = [['/', 'Início', 'casa'], ['/extrato', 'Extrato', 'extrato'], ['/pix', 'Pix', 'pix'], ['/cartoes', 'Cartões', 'cartao'], ['/cofrinhos', 'Cofrinhos', 'cofre']]
 export const vistos = { get: () => { try { return +localStorage.getItem('aurora.vistos') || 0 } catch { return 0 } }, set: (n) => { try { localStorage.setItem('aurora.vistos', n) } catch { /* sem storage */ } } }
@@ -119,9 +119,9 @@ export default function TabBar() {
     if (id === 'qr') setScan(true)
     if (id === 'cobrar') setCobrar(true)
     if (id === 'colar') {
-      let chave = ''
-      try { chave = (await navigator.clipboard.readText()).trim().slice(0, 80) } catch { /* sem permissão: abre vazio */ }
-      nav('/pix', { state: { chave } })
+      let t = ''
+      try { t = await navigator.clipboard.readText() } catch { /* sem permissão: abre vazio */ }
+      nav('/pix', { state: { ...lerColado(t), direto: true } })
     }
   }
   const move = (e) => {
