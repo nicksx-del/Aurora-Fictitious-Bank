@@ -85,8 +85,13 @@ export default function Cartoes() {
 
   // arrastar o da frente: para baixo ele vai para o fim; para cima, o último volta para a frente
   const down = (e) => { if (tela !== 'pilha' || saindo) return; y0.current = e.clientY; moveu.current = false }
+  // no mouse a luz segue o ponteiro; no celular, a inclinação do aparelho (Inicio.jsx)
+  const luz = (e, x, y) => { e.currentTarget.style.setProperty('--gx', x); e.currentTarget.style.setProperty('--gy', y) }
   const move = (e) => {
-    if (y0.current == null) return
+    if (y0.current == null) {
+      if (e.pointerType === 'mouse') { const r = e.currentTarget.getBoundingClientRect(); luz(e, ((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1) }
+      return
+    }
     const d = e.clientY - y0.current
     if (Math.abs(d) > 6 && !moveu.current) { moveu.current = true; try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* noop */ } }
     if (moveu.current) setDy(d)
@@ -125,7 +130,7 @@ export default function Cartoes() {
 
       {(tela === 'pilha' || tela === 'ver') && c && (
         <div className={'wallet w-' + tela} style={{ '--n': n, '--passo': PASSO + 'px' }}>
-          <div className="pilha" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+          <div className="pilha" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={(e) => ['--gx', '--gy'].forEach((v) => e.currentTarget.style.removeProperty(v))}
             role="button" tabIndex={0} aria-label={`${finalTxt}. Toque para ver os dados. Arraste para baixo para trocar de cartão.`}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTela(tela === 'ver' ? 'pilha' : 'ver') } if (e.key === 'ArrowDown' && n > 1) setOrdem([...ord.slice(1), ord[0]]) }}>
             {ord.map((ci, k) => {

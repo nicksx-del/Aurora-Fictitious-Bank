@@ -223,7 +223,7 @@ export default function Pix() {
           </dl>
           <div className="push stack gap10" style={{ width: '100%' }}>
             <button type="button" className="btn sec" onClick={() => setComprov(true)}>Compartilhar comprovante</button>
-            <Link to="/" className="btn" style={{ color: '#fff' }}>Voltar ao início</Link>
+            <Link to="/" className="btn">Voltar ao início</Link>
           </div>
           {comprov && <Comprovante info={{ cents, para: d.nome, chave: k, banco: d.banco, de: data.user.nome, data: fmtData(rec.data), id: rec.id }} onFechar={() => setComprov(false)} />}
         </div>

@@ -83,27 +83,8 @@ export default function Cofrinhos() {
               onChacoalhar={() => setFala(m.guardado ? `Tlin tlin! Tem ${brl(m.guardado)} aqui dentro.` : 'Vazio... nem um tlin.')} />
           </div>
 
-          <p className="quip" key={'q' + n + fala} role="status">{fala || (anima ? (entrou ? QUIPS_IN : QUIPS_OUT)[(n - 1) % 4] : 'Arraste uma moeda até o porquinho')}</p>
+          <p className="quip" key={'q' + n + fala} role="status">{fala || (anima ? (entrou ? QUIPS_IN : QUIPS_OUT)[(n - 1) % 4] : 'Toque ou arraste uma moeda para guardar')}</p>
 
-          <div className="stack gap10">
-            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
-              <span className="num" style={{ fontFamily: 'var(--title)', fontSize: 32, fontWeight: 700 }}>{brl(m.guardado)}</span>
-              <span className="pgpct">{Math.round(p * 100)}%</span>
-            </div>
-            <div className="pgbar"><i key={m.id} style={{ width: Math.round(p * 100) + '%' }} />{[0.25, 0.5, 0.75].map((x) => <b key={x} className={p >= x ? 'ok' : ''} style={{ left: x * 100 + '%' }} />)}</div>
-            <div className="trio">
-              <span><em>Meta</em><b className="num">{brl(m.alvo)}</b></span>
-              <span><em>Falta</em><b className="num">{brl(falta)}</b></span>
-              <span><em>Previsão</em><b>{falta === 0 ? 'Concluída' : meses ? quando : '—'}</b></span>
-            </div>
-            {falta === 0 && <div className="row gap10"><Lume mood="festa" size={88} /><span style={{ fontSize: 14 }}>Meta batida! Pode comemorar, o porquinho já está.</span></div>}
-            {falta > 0 && meses > 0 && <span className="muted" style={{ fontSize: 13 }}>Guardando {brl(m.mes)} por mês.</span>}
-            <span className="hint err" role="alert">{erro}</span>
-          </div>
-
-         </div>
-         <div className="stack grow" style={{ gap: 14 }}>
-          <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>Guardar agora · toque ou arraste até o porquinho</span>
           <div className="pgacoes">
             {[1000, 5000, 10000].map((v) => (
               <button key={v} type="button" className={"moeda " + TIER[v]} disabled={ocupado} aria-label={`Guardar ${brl(v)}`}
@@ -130,8 +111,25 @@ export default function Cofrinhos() {
               </button>
             ))}
           </div>
-          {arrasto && <div className={'moeda-voa ' + TIER[arrasto.v] + (arrasto.sobre ? ' sobre' : '')} style={{ left: arrasto.x, top: arrasto.y }} aria-hidden="true"><span className="coin"><i>R$</i><b>{arrasto.v / 100}</b></span></div>}
           <button type="button" className="pgret" disabled={ocupado || m.guardado < 5000} onClick={() => mover(-5000)}>Retirar R$ 50</button>
+         </div>
+         <div className="stack grow" style={{ gap: 14 }}>
+          <div className="stack gap10">
+            <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <span className="num" style={{ fontFamily: 'var(--title)', fontSize: 32, fontWeight: 700 }}>{brl(m.guardado)}</span>
+              <span className="pgpct">{Math.round(p * 100)}%</span>
+            </div>
+            <div className="pgbar"><i key={m.id} style={{ width: Math.round(p * 100) + '%' }} />{[0.25, 0.5, 0.75].map((x) => <b key={x} className={p >= x ? 'ok' : ''} style={{ left: x * 100 + '%' }} />)}</div>
+            <div className="trio">
+              <span><em>Meta</em><b className="num">{brl(m.alvo)}</b></span>
+              <span><em>Falta</em><b className="num">{brl(falta)}</b></span>
+              <span><em>Previsão</em><b>{falta === 0 ? 'Concluída' : meses ? quando : '—'}</b></span>
+            </div>
+            {falta === 0 && <div className="row gap10"><Lume mood="festa" size={88} /><span style={{ fontSize: 14 }}>Meta batida! Pode comemorar, o porquinho já está.</span></div>}
+            {falta > 0 && meses > 0 && <span className="muted" style={{ fontSize: 13 }}>Guardando {brl(m.mes)} por mês.</span>}
+            <span className="hint err" role="alert">{erro}</span>
+          </div>
+          {arrasto && <div className={'moeda-voa ' + TIER[arrasto.v] + (arrasto.sobre ? ' sobre' : '')} style={{ left: arrasto.x, top: arrasto.y }} aria-hidden="true"><span className="coin"><i>R$</i><b>{arrasto.v / 100}</b></span></div>}
          </div>
         </div>
       )}

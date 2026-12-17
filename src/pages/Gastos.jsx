@@ -288,7 +288,7 @@ export default function Gastos() {
               </span>
             ))}
           </div>
-          <div className="row muted" style={{ justifyContent: 'space-between', fontSize: 11 }}><span>dia 1</span><span>{mes === atual ? 'hoje' : `dia ${nDias}`}</span></div>
+          <div className="row muted" style={{ justifyContent: 'space-between', fontSize: 12 }}><span>dia 1</span><span>{mes === atual ? 'hoje' : `dia ${nDias}`}</span></div>
         </section>
       )}
 

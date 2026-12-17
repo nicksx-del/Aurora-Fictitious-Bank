@@ -2,19 +2,10 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { brl } from '../format.js'
 import { mascarar } from './mascarar.js'
+import { baixar, caixa, carregar, compartilhar, cortar } from './imagem.js'
 
 const BASE = import.meta.env.BASE_URL
 const W = 1080, H = 1620
-
-const carregar = (src) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src })
-
-function cortar(ctx, txt, max) {
-  if (ctx.measureText(txt).width <= max) return txt
-  while (txt && ctx.measureText(txt + '…').width > max) txt = txt.slice(0, -1)
-  return txt + '…'
-}
-
-function caixa(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r) }
 
 async function desenhar(estilo, info) {
   const c = document.createElement('canvas'); c.width = W; c.height = H
@@ -171,18 +162,7 @@ export default function Comprovante({ info, onFechar }) {
   }, [estilo, JSON.stringify(info)]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const nome = `comprovante-pix-${info.id}.png`
-  const blob = () => new Promise((ok) => canvas.toBlob(ok, 'image/png'))
-  const baixar = async () => {
-    const url = URL.createObjectURL(await blob())
-    const a = Object.assign(document.createElement('a'), { href: url, download: nome }); a.click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
-  const compartilhar = async () => {
-    const file = new File([await blob()], nome, { type: 'image/png' })
-    if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Comprovante Pix' }) } catch { /* cancelou */ }
-    } else { await baixar(); setMsg('Seu navegador não compartilha imagens, então baixei o arquivo.') }
-  }
+  const enviar = async () => { if (!(await compartilhar(canvas, nome, 'Comprovante Pix'))) setMsg('Seu navegador não compartilha imagens, então baixei o arquivo.') }
 
   return createPortal(
     <div className="pixmenu-fundo escuro" onClick={onFechar}>
@@ -197,8 +177,8 @@ export default function Comprovante({ info, onFechar }) {
           {canvas ? <img src={canvas.toDataURL('image/png')} alt={`Comprovante ${estilo === 'divertido' ? 'divertido' : 'minimalista'} do Pix de ${brl(info.cents)} para ${info.para}`} /> : <span className="muted">Montando…</span>}
         </div>
         {msg && <span className="muted" style={{ fontSize: 13 }}>{msg}</span>}
-        <button type="button" className="btn" disabled={!canvas} onClick={compartilhar}>Compartilhar</button>
-        <button type="button" className="link" disabled={!canvas} onClick={baixar}>Baixar imagem</button>
+        <button type="button" className="btn" disabled={!canvas} onClick={enviar}>Compartilhar</button>
+        <button type="button" className="link" disabled={!canvas} onClick={() => baixar(canvas, nome)}>Baixar imagem</button>
       </div>
     </div>,
     document.body,

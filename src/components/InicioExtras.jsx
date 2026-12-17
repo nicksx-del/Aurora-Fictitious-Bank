@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
-import { brl, monthKeyOf } from '../format.js'
+import { brl, mesNome, monthKeyOf } from '../format.js'
+import { resumoDoMes } from '../resumo.js'
+import { compartilharResumo } from './resumoImagem.js'
 import Icon from '../icons.jsx'
 
 const ARTE = (n) => `${import.meta.env.BASE_URL}capi/${n}.webp`
@@ -12,14 +14,16 @@ const inicioDia = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate())
 
 /* ---------- Saudação: a capivara muda com a hora ---------- */
 const PERIODOS = [
-  [5, 'Boa madrugada', 'dormindo', 'Acordado essa hora? Eu já tava no quinto sono.'],
+  [5, 'Boa madrugada', 'dormindo', 'Sem sono? Eu já tava no quinto.'],
   [12, 'Bom dia', 'cafe', 'Café na mão, números em ordem.'],
   [18, 'Boa tarde', 'ideia', 'Bora fazer o dinheiro render hoje.'],
   [24, 'Boa noite', 'dormindo', 'Dia fechado. Bora conferir as contas?'],
 ]
-export function Saudacao({ nome }) {
+// reacao = [arte, frase] quando o dinheiro tem algo a dizer; de madrugada a Lume só quer dormir
+export function Saudacao({ nome, reacao }) {
   const h = new Date().getHours()
-  const [, saud, arte, frase] = PERIODOS.find(([ate]) => h < ate)
+  const [, saud, ...daHora] = PERIODOS.find(([ate]) => h < ate)
+  const [arte, frase] = (h >= 5 && reacao) || daHora
   return (
     <div className="saud">
       <img className="saud-capi" src={ARTE(arte)} alt="" draggable={false} />
@@ -33,8 +37,34 @@ export function Saudacao({ nome }) {
 }
 
 /* ---------- Stories da capivara ---------- */
-export function useStories({ tx, cofrinhos }) {
+const DICAS = [
+  'Separar um pouco logo que o salário cai funciona melhor que guardar o que sobra no fim do mês.',
+  'Revise as assinaturas no extrato: as pequenas somam rápido.',
+  'Cofrinho com data de meta tende a ser cumprido mais vezes que um sem prazo.',
+  'Antes de uma compra grande, espere 24 horas. Se ainda fizer sentido, compre.',
+  'Bloqueie o cartão pelo app se não estiver usando. Desbloquear leva um toque.',
+  'Defina limites por categoria em Gastos. Eu te aviso antes de estourar.',
+]
+
+// retrospectiva do mês: cada número vira um cartão do story
+function slidesDoMes(r, v) {
+  const nome = mesNome(r.mes), { dif } = r
+  return [
+    { id: 'abre', arte: 'festa', cor: '#C6F26B', texto: `Seu mês de ${nome} chegou! Foram ${r.compras} ${r.compras === 1 ? 'compra' : 'compras'}.`, grande: v(r.gasto) },
+    { id: 'top', arte: 'sacolas', cor: '#FBBF24', texto: `${r.top.cat} foi onde você mais gastou: ${v(r.top.cents)}.`, grande: r.top.pct + '%' },
+    { id: 'maior', arte: 'susto', cor: '#F472B6', texto: `Sua maior compra foi em ${r.maior.nome}.`, grande: v(r.maior.cents) },
+    dif != null && { id: 'dif', arte: dif <= 0 ? 'rei' : 'compras', cor: '#5EEAD4', grande: dif ? `${Math.abs(dif)}% ${dif < 0 ? '↓' : '↑'}` : '=',
+      texto: dif < 0 ? 'Você gastou menos que no mês anterior. Majestade das finanças!' : dif > 0 ? 'Você gastou mais que no mês anterior. Acontece, bora ajustar.' : 'Você gastou o mesmo que no mês anterior.' },
+    { id: 'fim', arte: r.sobrou >= 0 ? 'investindo' : 'analista', cor: '#C6F26B', grande: v(Math.abs(r.sobrou)),
+      texto: r.sobrou >= 0 ? `Foi o que sobrou em ${nome}. Mandou bem!` : `Foi o que faltou em ${nome}. Este mês a gente vira.`,
+      acao: ['Compartilhar sem valores', () => compartilharResumo(r)] },
+  ].filter(Boolean).map((s) => ({ titulo: 'Resumo de ' + nome, ...s }))
+}
+
+export function useStories({ tx, cofrinhos, ocultar }) {
   return useMemo(() => {
+    const v = (c) => (ocultar ? 'R$ ••••' : brl(c))
+    const resumo = resumoDoMes(tx)
     const agora = new Date(), semana = agora - 7 * dia
     const gastosSem = tx.filter((x) => x.cents < 0 && x.cat && new Date(x.data) >= semana)
     const totSem = -gastosSem.reduce((a, x) => a + x.cents, 0)
@@ -43,23 +73,27 @@ export function useStories({ tx, cofrinhos }) {
     const top = Object.entries(porCat).sort((a, b) => b[1] - a[1])[0]
     const meta = [...cofrinhos].sort((a, b) => b.guardado / b.alvo - a.guardado / a.alvo)[0]
     return [
+      resumo && { id: 'mes-' + resumo.mes, titulo: 'Seu mês', arte: 'festa', cor: '#A78BFA', slides: slidesDoMes(resumo, v) },
       { id: 'semana', titulo: 'Sua semana', arte: totSem > 30000 ? 'sacolas' : 'rei', cor: '#C6F26B',
-        texto: totSem ? `Você gastou ${brl(totSem)} nos últimos 7 dias.${top ? ` O que mais pesou foi ${top[0]}: ${brl(top[1])}.` : ''}` : 'Nenhum gasto nos últimos 7 dias. Lenda.',
+        texto: totSem ? `Você gastou ${v(totSem)} nos últimos 7 dias.${top ? ` O que mais pesou foi ${top[0]}: ${v(top[1])}.` : ''}` : 'Nenhum gasto nos últimos 7 dias. Lenda.',
         acao: ['Ver gastos', '/gastos'] },
       meta && { id: 'meta', titulo: 'Sua meta', arte: 'dinheiro', cor: '#FBBF24',
-        texto: `"${meta.nome}" está em ${Math.round((meta.guardado / meta.alvo) * 100)}%. Faltam ${brl(Math.max(0, meta.alvo - meta.guardado))}. Cada moedinha conta.`,
+        texto: `"${meta.nome}" está em ${Math.round((meta.guardado / meta.alvo) * 100)}%. Faltam ${v(Math.max(0, meta.alvo - meta.guardado))}. Cada moedinha conta.`,
         acao: ['Guardar agora', '/cofrinhos'] },
       { id: 'dica', titulo: 'Dica', arte: 'ideia', cor: '#5EEAD4',
-        texto: 'Defina limites por categoria em Gastos. Eu te aviso antes de estourar.', acao: ['Definir limites', '/gastos'] },
+        texto: DICAS[new Date().getDate() % DICAS.length], acao: null },
       { id: 'novo', titulo: 'Novidade', arte: 'smug', cor: '#F472B6',
         texto: 'Segure o botão do Pix e arraste até um atalho: pagar, cobrar, escanear QR ou copia e cola.', acao: null },
     ].filter(Boolean)
-  }, [tx, cofrinhos])
+  }, [tx, cofrinhos, ocultar])
 }
 
 export function Stories({ lista }) {
   const [vistos, setVistos] = useState(() => ler('aurora.stories', []))
   const [aberto, setAberto] = useState(null)
+  const slides = lista[aberto]?.slides
+  // os stories comuns seguem em sequência; o resumo do mês é uma sequência própria
+  const comuns = lista.filter((s) => !s.slides)
   const marcar = (id) => setVistos((v) => { if (v.includes(id)) return v; const n = [...v, id]; gravar('aurora.stories', n); return n })
   return (
     <>
@@ -72,7 +106,7 @@ export function Stories({ lista }) {
           </button>
         ))}
       </div>
-      {aberto != null && createPortal(<StoryViewer lista={lista} ini={aberto} marcar={marcar} fechar={() => setAberto(null)} />, document.body)}
+      {aberto != null && createPortal(<StoryViewer lista={slides || comuns} ini={slides ? 0 : comuns.indexOf(lista[aberto])} marcar={slides ? () => marcar(lista[aberto].id) : marcar} fechar={() => setAberto(null)} />, document.body)}
     </>
   )
 }
@@ -111,8 +145,9 @@ function StoryViewer({ lista, ini, marcar, fechar }) {
       <div className="sv-topo"><img src={ARTE(s.arte)} alt="" /><b>{s.titulo}</b><button type="button" className="sv-x" onClick={fechar} aria-label="Fechar">✕</button></div>
       <div key={s.id} className="sv-corpo">
         <img className="sv-arte" src={ARTE(s.arte)} alt="" draggable={false} />
+        {s.grande && <b className="sv-grande num">{s.grande}</b>}
         <p className="sv-texto">{s.texto}</p>
-        {s.acao && <button type="button" className="sv-acao" onClick={() => { fechar(); nav(s.acao[1]) }}>{s.acao[0]}</button>}
+        {s.acao && <button type="button" className="sv-acao" onClick={() => { if (typeof s.acao[1] === 'function') { setPausa(true); s.acao[1]().catch(() => {}) } else { fechar(); nav(s.acao[1]) } }}>{s.acao[0]}</button>}
       </div>
     </div>
   )
@@ -166,7 +201,7 @@ export function Atalhos() {
   return (
     <section className="atalhos" aria-label="Atalhos">
       <div className="row" style={{ justifyContent: 'space-between' }}>
-        <h2 className="sec" style={{ fontSize: 15 }}>Atalhos</h2>
+        <h2 className="sec">Atalhos</h2>
         <button type="button" className="link" style={{ fontSize: 13 }} onClick={() => setEdit(!edit)}>{edit ? 'Pronto' : 'Editar'}</button>
       </div>
       <div className={'atl-grade' + (edit ? ' editando' : '')} style={{ '--n': Math.max(sel.length, 1) }}>
@@ -230,33 +265,6 @@ export function ProximasContas({ tx }) {
           </span>
         </div>
       ))}
-    </section>
-  )
-}
-
-/* ---------- Cofrinhos em destaque ---------- */
-const humor = (p) => (p >= 1 ? 'euforico' : p >= 0.6 ? 'feliz' : p >= 0.15 ? 'ok' : 'triste')
-export function CofrinhosDestaque({ cofrinhos }) {
-  if (!cofrinhos.length) return null
-  return (
-    <section className="stack gap10" aria-labelledby="cof-t">
-      <div className="row" style={{ justifyContent: 'space-between' }}>
-        <h2 id="cof-t" className="sec">Seus cofrinhos</h2>
-        <Link to="/cofrinhos" style={{ fontSize: 14, fontWeight: 600 }}>Ver todos</Link>
-      </div>
-      <div className="cofd scrollx">
-        {cofrinhos.map((c, i) => {
-          const p = Math.min(1, c.guardado / c.alvo)
-          return (
-            <Link key={c.id} to="/cofrinhos" className="cofd-c" style={{ '--i': i }}>
-              <img src={ARTE('pv-' + humor(p))} alt="" draggable={false} />
-              <b>{c.nome}</b>
-              <span className="cofd-bar"><i style={{ width: p * 100 + '%' }} /></span>
-              <span className="muted num" style={{ fontSize: 12 }}>{Math.round(p * 100)}% · {brl(c.guardado).replace(',00', '')}</span>
-            </Link>
-          )
-        })}
-      </div>
     </section>
   )
 }
