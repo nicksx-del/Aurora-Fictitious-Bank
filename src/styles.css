@@ -1421,3 +1421,23 @@ nav.tabs.v2 .fundo-barra{background:var(--surf)}
 .op img{max-width:100%;max-height:100%;object-fit:contain}
 .op[aria-checked="true"]{border-color:var(--lime);transform:translateY(-2px)}
 .op:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+/* investimentos */
+.inv-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.inv-item{width:100%;display:grid;grid-template-columns:44px 1fr 64px auto;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-m);background:var(--surf);border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.inv-item:hover{background:var(--fill)}
+.inv-logo{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;padding:6px;flex-shrink:0;overflow:hidden}
+.inv-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.inv-logo.grande{width:52px;height:52px}
+.inv-var{font-size:12.5px;font-weight:600}
+.inv-var.sobe,.inv-graf.sobe polyline{color:#22C55E;stroke:#22C55E}
+.inv-var.desce,.inv-graf.desce polyline{color:#F05252;stroke:#F05252}
+.inv-graf .area{opacity:.14}
+.inv-graf.sobe .area{fill:#22C55E}
+.inv-graf.desce .area{fill:#F05252}
+.inv-var.pisca{animation:invpisca .9s ease}
+@keyframes invpisca{from{opacity:.25}to{opacity:1}}
+.inv-ordem{gap:14px}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:380px){.inv-item{grid-template-columns:40px 1fr auto}.inv-item .inv-graf{display:none}}
+@media (prefers-reduced-motion:reduce){.inv-var.pisca{animation:none}}

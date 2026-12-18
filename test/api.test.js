@@ -99,3 +99,17 @@ test('recarga valida operadora, celular e valor, e debita', async () => {
   const r = await api.rechargePhone({ operadora: 'TIM', numero: '(11) 91234-5678', cents: 2000 })
   assert.equal(r.saldoApos, saldo - 2000)
 })
+
+test('investir tira da conta, resgatar devolve, e não vende mais do que tem', async () => {
+  await entrar()
+  const { saldo } = await api.getAccount()
+  await api.tradeAsset({ sym: 'PETR4', lado: 'compra', cents: 10000 })
+  assert.equal((await api.getAccount()).saldo, saldo - 10000)
+  const [pos] = await api.getInvestments()
+  assert.equal(pos.sym, 'PETR4'); assert.equal(pos.custo, 10000)
+  await assert.rejects(api.tradeAsset({ sym: 'PETR4', lado: 'venda', cents: pos.valor + 100 }), { code: 'INSUFFICIENT_FUNDS' })
+  await assert.rejects(api.tradeAsset({ sym: 'XXX', lado: 'compra', cents: 1000 }), { code: 'NOT_FOUND' })
+  await api.tradeAsset({ sym: 'PETR4', lado: 'venda', tudo: true })
+  assert.deepEqual(await api.getInvestments(), [])
+  assert.equal(api.getMarket ? (await api.getMarket()).length > 10 : true, true)
+})

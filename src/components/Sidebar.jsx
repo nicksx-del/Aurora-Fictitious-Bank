@@ -4,7 +4,7 @@ import { LOGO } from '../asset.js'
 import Icon from '../icons.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
-const ITENS = [['/', 'Início', 'casa'], ['/extrato', 'Extrato', 'extrato'], ['/pix', 'Pix', 'pix'], ['/cartoes', 'Cartões', 'cartao'], ['/cofrinhos', 'Cofrinhos', 'cofre'], ['/gastos', 'Gastos', 'gastos']]
+const ITENS = [['/', 'Início', 'casa'], ['/extrato', 'Extrato', 'extrato'], ['/pix', 'Pix', 'pix'], ['/cartoes', 'Cartões', 'cartao'], ['/cofrinhos', 'Cofrinhos', 'cofre'], ['/gastos', 'Gastos', 'gastos'], ['/investimentos', 'Investimentos', 'invest']]
 
 // só aparece em tela larga (CSS)
 export default function Sidebar() {

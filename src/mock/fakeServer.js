@@ -3,6 +3,7 @@
 // Usado apenas quando VITE_API_URL não está definida.
 
 import { lerBoleto } from '../boleto.js'
+import { ATIVOS, ativo, preco, variacaoDia, serie } from '../mercado.js'
 
 const KEY = 'aurora.db.v2' // v2: seis meses de histórico
 const mem = {}
@@ -200,6 +201,46 @@ export async function rechargePhone({ operadora, numero, cents }) {
   db.tx.push({ id: 't' + id(), data, nome: 'Recarga ' + operadora, info: 'Recarga de celular', cents: -cents, cat: 'Outros', icon: 'celular', numero: d })
   save(db)
   return { id: `R-AUR-${new Date().getFullYear()}-${String(db.seq).padStart(6, '0')}`, data, saldoApos: saldo - cents }
+}
+
+// ---------- investimentos ----------
+export async function getMarket() {
+  await wait(); auth()
+  const t = Date.now()
+  return ATIVOS.map(({ sym, nome, tipo, logo, juros }) => ({ sym, nome, tipo, logo, juros, preco: Math.round(preco(sym, t)), varDia: variacaoDia(sym, t), serie: serie(sym, 30 * 864e5, 40, t).map(Math.round) }))
+}
+
+// posição: quantidade (fracionária) e quanto custou no total, para calcular o lucro
+export async function getInvestments() {
+  await wait(); auth()
+  const t = Date.now()
+  return Object.entries(load().invest || {}).map(([sym, p]) => ({ sym, qtd: p.qtd, custo: p.custo, valor: Math.round(p.qtd * preco(sym, t)) }))
+}
+
+// lado 'compra' tira da conta; 'venda' devolve. Valor em centavos, ao preço de agora
+export async function tradeAsset({ sym, lado, cents, tudo = false }) {
+  await wait(); auth()
+  const a = ativo(sym)
+  if (!a) throw new ApiError('NOT_FOUND', 'Investimento não encontrado.')
+  // resgatar tudo: o valor é o da posição ao preço de agora
+  if (lado === 'venda' && tudo) { const p = load().invest?.[sym]; cents = p ? Math.round(p.qtd * preco(sym)) : 0 }
+  if (!Number.isInteger(cents) || cents < 100) throw new ApiError('INVALID_AMOUNT', 'O valor mínimo é R$ 1,00.')
+  const db = load(); db.invest ||= {}
+  const p = db.invest[sym] || { qtd: 0, custo: 0 }
+  const px = preco(sym), qtd = cents / px
+  if (lado === 'compra') {
+    if (cents > saldoDe(db)) throw new ApiError('INSUFFICIENT_FUNDS', 'Saldo insuficiente na conta.')
+    p.qtd += qtd; p.custo += cents
+  } else if (lado === 'venda') {
+    const tem = Math.round(p.qtd * px)
+    if (cents > tem) throw new ApiError('INSUFFICIENT_FUNDS', 'Valor maior que o investido.')
+    p.custo -= Math.round(p.custo * (cents / tem)) // baixa o custo na mesma proporção vendida
+    p.qtd = cents === tem ? 0 : p.qtd - qtd
+  } else throw new ApiError('INVALID_SIDE', 'Escolha comprar ou vender.')
+  if (p.qtd > 0) db.invest[sym] = p; else delete db.invest[sym]
+  db.tx.push({ id: 't' + id(), data: stamp(new Date()), nome: a.nome, info: lado === 'compra' ? 'Investimento aplicado' : 'Investimento resgatado', cents: lado === 'compra' ? -cents : cents, cat: null, icon: 'invest' })
+  save(db)
+  return { sym, qtd: p.qtd, custo: p.custo, preco: Math.round(px), saldo: saldoDe(db) }
 }
 
 // ---------- cofrinhos ----------

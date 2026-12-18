@@ -25,6 +25,7 @@ const P = {
   gastos: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   boleto: 'M3 5v14M6 5v14M9 5v10M12 5v14M15 5v10M18 5v14M21 5v14M9 19h0M15 19h0',
   celular: 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2',
+  invest: 'M3 17l6-6 4 4 8-8M15 7h6v6',
   digital: 'M12 11a3 3 0 0 1 3 3v3M9 14a3 3 0 0 1 6 0M6 14a6 6 0 0 1 12 0M4 12a8 8 0 0 1 16 0M12 17v2',
 }
 export default function Icon({ n, size = 20, sw = 1.9 }) {

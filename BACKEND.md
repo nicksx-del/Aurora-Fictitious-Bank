@@ -40,6 +40,9 @@ O front só mostra telas e chama a API (`src/api.js`). **Toda regra, dado e segu
 | `POST /pix` | `{chave,nome,banco,cents,msg,cat}` | `{id,data,saldoApos}` |
 | `POST /boleto` | `{codigo}` (47 números) | `{id,data,saldoApos,cents,venc,banco,codigo}`; confere os DVs; erros `INVALID_BOLETO`, `INSUFFICIENT_FUNDS`, `ALREADY_PAID` |
 | `POST /recharge` | `{operadora,numero,cents}` operadora: Vivo, Claro, TIM ou Oi; valores 15, 20, 30, 50 ou 100 reais | `{id,data,saldoApos}` |
+| `GET /market` | | `[{sym,nome,tipo,logo,juros,preco,varDia,serie}]` cotações (centavos); `varDia` em fração; `serie` = 40 pontos dos últimos 30 dias. Hoje são simuladas em `src/mercado.js`: o real busca numa fonte de cotações |
+| `GET /investments` | | `[{sym,qtd,custo,valor}]` posição de cada ativo |
+| `POST /investments/trade` | `{sym,lado,cents,tudo?}` lado `compra` ou `venda`; `tudo:true` resgata a posição inteira | `{sym,qtd,custo,preco,saldo}`; preço sempre do servidor |
 | `GET /savings` | | `[{id,nome,alvo,guardado,mes}]` |
 | `POST /savings` | `{nome,alvo}` | cofrinho |
 | `POST /savings/:id/move` | `{delta}` (+ guarda, − retira) | cofrinho |

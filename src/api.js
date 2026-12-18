@@ -45,6 +45,9 @@ const real = {
   pixTransfer: (b) => req('/pix', { method: 'POST', body: b }),
   payBoleto: (b) => req('/boleto', { method: 'POST', body: b }),
   rechargePhone: (b) => req('/recharge', { method: 'POST', body: b }),
+  getMarket: () => req('/market'),
+  getInvestments: () => req('/investments'),
+  tradeAsset: (b) => req('/investments/trade', { method: 'POST', body: b }),
   listCofrinhos: () => req('/savings'),
   createCofrinho: (b) => req('/savings', { method: 'POST', body: b }),
   moveCofrinho: (id, delta) => req(`/savings/${id}/move`, { method: 'POST', body: { delta } }),
@@ -64,6 +67,9 @@ export const getSpending = (...a) => impl.getSpending(...a)
 export const pixTransfer = (...a) => impl.pixTransfer(...a)
 export const payBoleto = (...a) => impl.payBoleto(...a)
 export const rechargePhone = (...a) => impl.rechargePhone(...a)
+export const getMarket = (...a) => impl.getMarket(...a)
+export const getInvestments = (...a) => impl.getInvestments(...a)
+export const tradeAsset = (...a) => impl.tradeAsset(...a)
 export const listCofrinhos = (...a) => impl.listCofrinhos(...a)
 export const createCofrinho = (...a) => impl.createCofrinho(...a)
 export const moveCofrinho = (...a) => impl.moveCofrinho(...a)
