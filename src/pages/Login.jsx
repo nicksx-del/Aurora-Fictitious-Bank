@@ -32,11 +32,46 @@ function Ondas() {
   )
 }
 
+function CriarConta({ fechar }) {
+  const { register } = useBank()
+  const [f, setF] = useState({ nome: '', cpf: '', senha: '', conf: '' })
+  const [erro, setErro] = useState('')
+  const [enviando, setEnviando] = useState(false)
+  const campo = (k) => (e) => setF({ ...f, [k]: k === 'cpf' ? cpfMask(e.target.value) : e.target.value })
+  const criar = async (e) => {
+    e.preventDefault(); setErro('')
+    // regra do formulário; o servidor confere de novo
+    if (f.nome.trim().length < 2) return setErro('Digite seu nome.')
+    if (f.cpf.replace(/\D/g, '').length !== 11) return setErro('Digite os 11 números do CPF.')
+    if (f.senha.length < 4) return setErro('A senha precisa ter pelo menos 4 caracteres.')
+    if (f.senha !== f.conf) return setErro('As senhas não são iguais.')
+    setEnviando(true)
+    try { await register({ nome: f.nome.trim(), cpf: f.cpf, senha: f.senha }) } catch (err) { setErro(err.message); setEnviando(false) }
+  }
+  return (
+    <div className="pixmenu-fundo escuro" onClick={fechar}>
+      <form className="cobrar" role="dialog" aria-modal="true" aria-label="Criar conta" onClick={(e) => e.stopPropagation()} onSubmit={criar} noValidate>
+        <i className="grab" />
+        <Lume mood="festa" size={90} className="centro-capi" />
+        <b style={{ fontSize: 18 }}>Abra sua conta</b>
+        <input className="input" aria-label="Nome" placeholder="Nome" autoComplete="name" value={f.nome} onChange={campo('nome')} autoFocus />
+        <input className="input" aria-label="CPF" placeholder="CPF" inputMode="numeric" autoComplete="username" value={f.cpf} onChange={campo('cpf')} />
+        <input className="input" aria-label="Senha" placeholder="Senha" type="password" autoComplete="new-password" value={f.senha} onChange={campo('senha')} />
+        <input className="input" aria-label="Confirmar senha" placeholder="Confirmar senha" type="password" autoComplete="new-password" value={f.conf} onChange={campo('conf')} />
+        <span className="hint err" role="alert">{erro}</span>
+        <button type="submit" className="btn" disabled={enviando}>{enviando ? 'Criando…' : 'Criar conta'}</button>
+        <button type="button" className="link" onClick={fechar}>Já tenho conta</button>
+      </form>
+    </div>
+  )
+}
+
 export default function Login() {
   const { login } = useBank()
   const [cpf, setCpf] = useState(cpfSalvo)
   const [lembrar, setLembrar] = useState(() => !!cpfSalvo())
   const [esqueci, setEsqueci] = useState(false)
+  const [criando, setCriando] = useState(false)
   const [senha, setSenha] = useState('')
   const [ver, setVer] = useState(false)
   const [caps, setCaps] = useState(false)
@@ -120,10 +155,12 @@ export default function Login() {
           <img className="lg-g" src={import.meta.env.BASE_URL + 'google-g.png'} alt="" width="22" height="22" />Google
         </button>
         </div>
+        <p style={{ textAlign: 'center', margin: 0 }}>Não tem conta? <button type="button" className="link" onClick={() => setCriando(true)} disabled={!!fase}>Criar conta</button></p>
         <p className="muted" style={{ textAlign: 'center', margin: 0, fontSize: 12.5 }}>
           Projeto de portfólio. Banco fictício, sem dinheiro real. Use qualquer CPF com 11 dígitos e senha com 4+ caracteres.
         </p>
       </form>
+      {criando && <CriarConta fechar={() => setCriando(false)} />}
       {esqueci && (
         <div className="pixmenu-fundo escuro" onClick={() => setEsqueci(false)}>
           <div className="cobrar" role="dialog" aria-modal="true" aria-label="Recuperar senha" onClick={(e) => e.stopPropagation()}>

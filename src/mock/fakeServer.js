@@ -115,6 +115,18 @@ export async function login({ cpf, senha }) {
   const db = load(); db.user.cpf = d; save(db)
   return { token: 'fake-token', user: db.user }
 }
+// conta nova: dados de demonstração com o nome e CPF da pessoa
+export async function register({ nome, cpf, senha }) {
+  await wait()
+  const n = String(nome ?? '').trim(), d = String(cpf ?? '').replace(/\D/g, '')
+  if (n.length < 2) throw new ApiError('INVALID_NAME', 'Digite seu nome.')
+  if (d.length !== 11) throw new ApiError('INVALID_CPF', 'Digite os 11 números do CPF.')
+  if (String(senha ?? '').length < 4) throw new ApiError('WEAK_PASSWORD', 'A senha precisa ter pelo menos 4 caracteres.')
+  const db = seed()
+  db.user = { ...db.user, nome: n, cpf: d, conta: String(100000 + Math.floor(Math.random() * 900000)) + '-' + Math.floor(Math.random() * 10) }
+  save(db); session.set('fake-token')
+  return { token: 'fake-token', user: db.user }
+}
 export const logout = () => session.del()
 export const resetDemo = () => { store.del(KEY) }
 

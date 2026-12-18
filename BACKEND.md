@@ -33,6 +33,7 @@ O front só mostra telas e chama a API (`src/api.js`). **Toda regra, dado e segu
 | Método e rota | Corpo | Retorno |
 |---|---|---|
 | `POST /login` | `{cpf, senha}` | `{token, user}` |
+| `POST /register` | `{nome, cpf, senha}` | `{token, user}` cria a conta e já entra; `409` com `CPF_IN_USE` se o CPF já tiver conta |
 | `GET /me` | | `{user:{nome,cpf,agencia,conta}, saldo}` |
 | `GET /statement` | | `[{id,data,nome,info,cents,cat,icon,fixo?}]` mais recente primeiro; `cents` negativo = saída; `cat` uma de `Mercado`, `Transporte`, `Lazer`, `Academia`, `Outros` (ou `null` para entradas) |
 | `GET /spending?mes=YYYY-MM` | | `[{cat,cents}]` soma das saídas por categoria |

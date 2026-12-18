@@ -38,6 +38,7 @@ const real = {
   isLogged: () => !!tok.get(),
   logout: () => tok.del(),
   login: async (creds) => { const r = await req('/login', { method: 'POST', body: creds }); tok.set(r.token); return r },
+  register: async (b) => { const r = await req('/register', { method: 'POST', body: b }); tok.set(r.token); return r },
   getAccount: () => req('/me'),
   getStatement: () => req('/statement'),
   getSpending: (mes) => req('/spending?mes=' + encodeURIComponent(mes)),
@@ -54,6 +55,7 @@ const impl = BASE ? real : mock
 export const isLogged = (...a) => impl.isLogged(...a)
 export const logout = (...a) => impl.logout(...a)
 export const login = (...a) => impl.login(...a)
+export const register = (...a) => impl.register(...a)
 export const getAccount = (...a) => impl.getAccount(...a)
 export const getStatement = (...a) => impl.getStatement(...a)
 export const getSpending = (...a) => impl.getSpending(...a)

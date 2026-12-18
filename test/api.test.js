@@ -67,3 +67,13 @@ test('gastos do mês somam só saídas com categoria', async () => {
   const mercado = (await api.getStatement()).filter((x) => x.cat === 'Mercado' && x.data.startsWith(mes)).reduce((a, x) => a - x.cents, 0)
   assert.equal(g.find((x) => x.cat === 'Mercado').cents, mercado)
 })
+
+test('criar conta valida e já entra com o nome informado', async () => {
+  await assert.rejects(api.register({ nome: ' ', cpf: '12345678909', senha: '1234' }), { code: 'INVALID_NAME' })
+  await assert.rejects(api.register({ nome: 'Ana', cpf: '123', senha: '1234' }), { code: 'INVALID_CPF' })
+  await assert.rejects(api.register({ nome: 'Ana', cpf: '12345678909', senha: '12' }), { code: 'WEAK_PASSWORD' })
+  await api.register({ nome: ' Ana Souza ', cpf: '123.456.789-09', senha: '1234' })
+  const { user } = await api.getAccount()
+  assert.equal(user.nome, 'Ana Souza')
+  assert.equal(user.cpf, '12345678909')
+})
