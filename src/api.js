@@ -43,6 +43,7 @@ const real = {
   getStatement: () => req('/statement'),
   getSpending: (mes) => req('/spending?mes=' + encodeURIComponent(mes)),
   pixTransfer: (b) => req('/pix', { method: 'POST', body: b }),
+  payBoleto: (b) => req('/boleto', { method: 'POST', body: b }),
   listCofrinhos: () => req('/savings'),
   createCofrinho: (b) => req('/savings', { method: 'POST', body: b }),
   moveCofrinho: (id, delta) => req(`/savings/${id}/move`, { method: 'POST', body: { delta } }),
@@ -60,6 +61,7 @@ export const getAccount = (...a) => impl.getAccount(...a)
 export const getStatement = (...a) => impl.getStatement(...a)
 export const getSpending = (...a) => impl.getSpending(...a)
 export const pixTransfer = (...a) => impl.pixTransfer(...a)
+export const payBoleto = (...a) => impl.payBoleto(...a)
 export const listCofrinhos = (...a) => impl.listCofrinhos(...a)
 export const createCofrinho = (...a) => impl.createCofrinho(...a)
 export const moveCofrinho = (...a) => impl.moveCofrinho(...a)

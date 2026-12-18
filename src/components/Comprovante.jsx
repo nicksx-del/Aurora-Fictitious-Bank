@@ -26,13 +26,13 @@ async function desenhar(estilo, info) {
     // topo: logo + chip
     const lw = 190, lh = logo.height * (lw / logo.width)
     ctx.drawImage(logo, 80, 96 - lh / 2, lw, lh)
-    ctx.font = I(600, 26); const chip = 'Comprovante Pix', cw = ctx.measureText(chip).width + 48
+    ctx.font = I(600, 26); const chip = info.titulo || 'Comprovante Pix', cw = ctx.measureText(chip).width + 48
     caixa(ctx, W - 80 - cw, 70, cw, 52, 26); ctx.strokeStyle = BORDA; ctx.lineWidth = 2; ctx.stroke()
     ctx.fillStyle = CINZA; ctx.textAlign = 'left'; ctx.fillText(chip, W - 80 - cw + 24, 105)
 
     // status + valor gigante
     ctx.fillStyle = LIMA; ctx.beginPath(); ctx.arc(94, 236, 11, 0, 7); ctx.fill()
-    ctx.font = I(600, 32); ctx.fillText('Pix enviado', 120, 247)
+    ctx.font = I(600, 32); ctx.fillText(info.status || 'Pix enviado', 120, 247)
     const [inteiro, cent] = brl(info.cents).split(',')
     // encolhe o valor até caber antes do selo da Lume
     let px = 160, iw, cw2
@@ -64,7 +64,7 @@ async function desenhar(estilo, info) {
     }
     const Y1 = 560, GAP = 44
     bloco(Y1, 'De', info.de, 'Banco Aurora', false)
-    bloco(Y1 + BH + GAP, 'Para', info.para, `${mascarar(info.chave)} · ${info.banco}`, true)
+    bloco(Y1 + BH + GAP, 'Para', info.para, info.sub || `${mascarar(info.chave)} · ${info.banco}`, true)
     const ay = Y1 + BH + GAP / 2
     ctx.fillStyle = '#0B0C10'; ctx.beginPath(); ctx.arc(W / 2, ay, 38, 0, 7); ctx.fill()
     ctx.strokeStyle = LIMA; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(W / 2, ay, 32, 0, 7); ctx.stroke()
@@ -83,7 +83,7 @@ async function desenhar(estilo, info) {
     // frase da Lume
     const FY = (DY + DH + H - 130) / 2 - 4 // centraliza entre os detalhes e o rodapé
     ctx.fillStyle = TXT; ctx.font = T(700, 46); ctx.textAlign = 'center'
-    ctx.fillText('Prontinho, caiu na conta.', W / 2, FY)
+    ctx.fillText(info.frase || 'Prontinho, caiu na conta.', W / 2, FY)
     ctx.fillStyle = CINZA; ctx.font = I(500, 28); ctx.fillText('A Lume conferiu cada centavo.', W / 2, FY + 52)
 
     // rodapé
@@ -106,7 +106,7 @@ async function desenhar(estilo, info) {
     // topo
     ctx.textAlign = 'left'; ctx.fillStyle = TINTA; ctx.font = T(800, 46); ctx.fillText('Aurora', M, 150)
     ctx.fillStyle = '#9BCB2E'; ctx.beginPath(); ctx.arc(M + ctx.measureText('Aurora').width + 16, 138, 9, 0, 7); ctx.fill()
-    ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 26); ctx.fillText('Comprovante de Pix', R, 146)
+    ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 26); ctx.fillText(info.titulo || 'Comprovante de Pix', R, 146)
 
     // valor: inteiro em tinta, centavos menores em cinza
     ctx.textAlign = 'left'; ctx.fillStyle = CINZA; ctx.font = I(600, 22); ctx.fillText('VALOR ENVIADO', M, 300)
@@ -125,7 +125,7 @@ async function desenhar(estilo, info) {
     ctx.textAlign = 'right'; ctx.fillStyle = CINZA; ctx.font = I(500, 24); ctx.fillText(info.data, R, sy + 32)
 
     // detalhes
-    const rows = [['De', info.de], ['Para', info.para], ['Chave Pix', mascarar(info.chave)], ['Instituição', info.banco], ['ID da transação', info.id]]
+    const rows = [['De', info.de], ['Para', info.para], info.rotChave ? [info.rotChave, info.chave] : ['Chave Pix', mascarar(info.chave)], ['Instituição', info.banco], ['ID da transação', info.id]]
     const top = sy + 120, fim = PB - 200, RH = (fim - top) / rows.length
     ctx.fillStyle = TINTA; ctx.fillRect(M, top - 2, R - M, 3)
     rows.forEach(([rot, val], i) => {
@@ -161,12 +161,12 @@ export default function Comprovante({ info, onFechar }) {
     return () => { vivo = false }
   }, [estilo, JSON.stringify(info)]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const nome = `comprovante-pix-${info.id}.png`
-  const enviar = async () => { if (!(await compartilhar(canvas, nome, 'Comprovante Pix'))) setMsg('Seu navegador não compartilha imagens, então baixei o arquivo.') }
+  const nome = `comprovante-${info.id}.png`
+  const enviar = async () => { if (!(await compartilhar(canvas, nome, info.titulo || 'Comprovante Pix'))) setMsg('Seu navegador não compartilha imagens, então baixei o arquivo.') }
 
   return createPortal(
     <div className="pixmenu-fundo escuro" onClick={onFechar}>
-      <div className="cobrar comprov" role="dialog" aria-modal="true" aria-label="Comprovante do Pix" onClick={(e) => e.stopPropagation()}>
+      <div className="cobrar comprov" role="dialog" aria-modal="true" aria-label={info.titulo || 'Comprovante do Pix'} onClick={(e) => e.stopPropagation()}>
         <i className="grab" />
         <div className="seg" role="group" aria-label="Estilo do comprovante">
           {[['divertido', 'Divertido'], ['minimal', 'Minimalista']].map(([id, t]) => (
@@ -174,7 +174,7 @@ export default function Comprovante({ info, onFechar }) {
           ))}
         </div>
         <div className="comprov-prev">
-          {canvas ? <img src={canvas.toDataURL('image/png')} alt={`Comprovante ${estilo === 'divertido' ? 'divertido' : 'minimalista'} do Pix de ${brl(info.cents)} para ${info.para}`} /> : <span className="muted">Montando…</span>}
+          {canvas ? <img src={canvas.toDataURL('image/png')} alt={`${info.titulo || 'Comprovante do Pix'} (${estilo === 'divertido' ? 'divertido' : 'minimalista'}) de ${brl(info.cents)} para ${info.para}`} /> : <span className="muted">Montando…</span>}
         </div>
         {msg && <span className="muted" style={{ fontSize: 13 }}>{msg}</span>}
         <button type="button" className="btn" disabled={!canvas} onClick={enviar}>Compartilhar</button>

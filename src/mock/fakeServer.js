@@ -2,6 +2,8 @@
 // TUDO o que está aqui (regras, saldo, validações, dados) é trabalho do back-end real: ver BACKEND.md.
 // Usado apenas quando VITE_API_URL não está definida.
 
+import { lerBoleto } from '../boleto.js'
+
 const KEY = 'aurora.db.v2' // v2: seis meses de histórico
 const mem = {}
 const store = {
@@ -162,6 +164,23 @@ export async function pixTransfer({ chave, nome, banco, cents, msg = '', cat = '
   db.tx.push({ id: 't' + id(), data, nome, info: 'Pix enviado', cents: -cents, cat, icon: 'pix', chave, banco, msg })
   save(db)
   return { id: `E-AUR-${new Date().getFullYear()}-${String(db.seq).padStart(6, '0')}`, data, saldoApos: saldo - cents }
+}
+
+// ---------- boleto ----------
+export async function payBoleto({ codigo }) {
+  await wait(); auth()
+  const b = lerBoleto(codigo)
+  if (!b) throw new ApiError('INVALID_BOLETO', 'Código do boleto inválido. Confira os números.')
+  if (b.cents <= 0) throw new ApiError('INVALID_AMOUNT', 'Este boleto não tem valor.')
+  const db = load()
+  const saldo = saldoDe(db)
+  if (b.cents > saldo) throw new ApiError('INSUFFICIENT_FUNDS', 'Saldo insuficiente para este boleto.')
+  if (db.tx.some((x) => x.codigo === b.codigo)) throw new ApiError('ALREADY_PAID', 'Este boleto já foi pago.')
+  const data = stamp(new Date())
+  db.seq += 1
+  db.tx.push({ id: 't' + id(), data, nome: b.banco, info: 'Boleto pago', cents: -b.cents, cat: 'Outros', icon: 'boleto', codigo: b.codigo })
+  save(db)
+  return { id: `B-AUR-${new Date().getFullYear()}-${String(db.seq).padStart(6, '0')}`, data, saldoApos: saldo - b.cents, ...b }
 }
 
 // ---------- cofrinhos ----------

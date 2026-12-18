@@ -38,6 +38,7 @@ O front só mostra telas e chama a API (`src/api.js`). **Toda regra, dado e segu
 | `GET /statement` | | `[{id,data,nome,info,cents,cat,icon,fixo?}]` mais recente primeiro; `cents` negativo = saída; `cat` uma de `Mercado`, `Transporte`, `Lazer`, `Academia`, `Outros` (ou `null` para entradas) |
 | `GET /spending?mes=YYYY-MM` | | `[{cat,cents}]` soma das saídas por categoria |
 | `POST /pix` | `{chave,nome,banco,cents,msg,cat}` | `{id,data,saldoApos}` |
+| `POST /boleto` | `{codigo}` (47 números) | `{id,data,saldoApos,cents,venc,banco,codigo}`; confere os DVs; erros `INVALID_BOLETO`, `INSUFFICIENT_FUNDS`, `ALREADY_PAID` |
 | `GET /savings` | | `[{id,nome,alvo,guardado,mes}]` |
 | `POST /savings` | `{nome,alvo}` | cofrinho |
 | `POST /savings/:id/move` | `{delta}` (+ guarda, − retira) | cofrinho |

@@ -191,9 +191,9 @@ export function SaldoGrafico({ tx, saldo, ocultar }) {
 }
 
 /* ---------- Atalhos personalizáveis ---------- */
-const TODOS = { pix: ['Pix', '/pix', 'pix'], guardar: ['Guardar', '/cofrinhos', 'cofre'], gastos: ['Gastos', '/gastos', 'gastos'], extrato: ['Extrato', '/extrato', 'extrato'], cartoes: ['Cartões', '/cartoes', 'cartao'] }
+const TODOS = { pix: ['Pix', '/pix', 'pix'], guardar: ['Guardar', '/cofrinhos', 'cofre'], gastos: ['Gastos', '/gastos', 'gastos'], extrato: ['Extrato', '/extrato', 'extrato'], cartoes: ['Cartões', '/cartoes', 'cartao'], boleto: ['Boleto', '/boleto', 'boleto'] }
 export function Atalhos() {
-  const [sel, setSel] = useState(() => ler('aurora.atalhos', ['pix', 'guardar', 'gastos']).filter((k) => TODOS[k]))
+  const [sel, setSel] = useState(() => ler('aurora.atalhos', ['pix', 'boleto', 'guardar', 'gastos']).filter((k) => TODOS[k]))
   const [edit, setEdit] = useState(false)
   const salvar = (n) => { setSel(n); gravar('aurora.atalhos', n); navigator.vibrate?.(8) }
   const fora = Object.keys(TODOS).filter((k) => !sel.includes(k))

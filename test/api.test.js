@@ -77,3 +77,15 @@ test('criar conta valida e já entra com o nome informado', async () => {
   assert.equal(user.nome, 'Ana Souza')
   assert.equal(user.cpf, '12345678909')
 })
+
+test('boleto debita, entra no extrato e não paga duas vezes', async () => {
+  const { gerarBoleto } = await import('../src/boleto.js')
+  await entrar()
+  const { saldo } = await api.getAccount()
+  const codigo = gerarBoleto({ cents: 4590, venc: '2027-01-10' })
+  const r = await api.payBoleto({ codigo })
+  assert.equal(r.saldoApos, saldo - 4590)
+  assert.equal((await api.getStatement())[0].info, 'Boleto pago')
+  await assert.rejects(api.payBoleto({ codigo }), { code: 'ALREADY_PAID' })
+  await assert.rejects(api.payBoleto({ codigo: '123' }), { code: 'INVALID_BOLETO' })
+})
