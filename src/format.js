@@ -5,6 +5,7 @@ export const cpfMask = (v) => {
   const d = v.replace(/\D/g, '').slice(0, 11)
   return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2')
 }
+export const foneMask = (v) => v.replace(/\D/g, '').slice(0, 11).replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{1,4})$/, '$1-$2')
 // texto de um input de dinheiro -> centavos
 export const centsFrom = (txt, max = 99999999) => Math.min(max, parseInt(txt.replace(/\D/g, '') || '0', 10))
 const DIA = { day: '2-digit', month: 'short' }

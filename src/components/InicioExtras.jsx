@@ -191,7 +191,7 @@ export function SaldoGrafico({ tx, saldo, ocultar }) {
 }
 
 /* ---------- Atalhos personalizáveis ---------- */
-const TODOS = { pix: ['Pix', '/pix', 'pix'], guardar: ['Guardar', '/cofrinhos', 'cofre'], gastos: ['Gastos', '/gastos', 'gastos'], extrato: ['Extrato', '/extrato', 'extrato'], cartoes: ['Cartões', '/cartoes', 'cartao'], boleto: ['Boleto', '/boleto', 'boleto'] }
+const TODOS = { pix: ['Pix', '/pix', 'pix'], guardar: ['Guardar', '/cofrinhos', 'cofre'], gastos: ['Gastos', '/gastos', 'gastos'], extrato: ['Extrato', '/extrato', 'extrato'], cartoes: ['Cartões', '/cartoes', 'cartao'], boleto: ['Boleto', '/boleto', 'boleto'], recarga: ['Recarga', '/recarga', 'celular'] }
 export function Atalhos() {
   const [sel, setSel] = useState(() => ler('aurora.atalhos', ['pix', 'boleto', 'guardar', 'gastos']).filter((k) => TODOS[k]))
   const [edit, setEdit] = useState(false)

@@ -1414,3 +1414,10 @@ nav.tabs.v2 .fundo-barra{background:var(--surf)}
 /* resumo do mês */
 .sv-grande{font-family:var(--title);font-size:52px;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--cor);animation:gEntra .5s .1s both}
 @media(prefers-reduced-motion:reduce){.sv-grande{animation:none}}
+
+/* recarga: operadoras com o logo oficial */
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.op{height:64px;border-radius:16px;background:#fff;border:2px solid transparent;display:grid;place-items:center;padding:10px;cursor:pointer;transition:transform .15s,border-color .15s}
+.op img{max-width:100%;max-height:100%;object-fit:contain}
+.op[aria-checked="true"]{border-color:var(--lime);transform:translateY(-2px)}
+.op:focus-visible{outline:2px solid var(--lime);outline-offset:2px}

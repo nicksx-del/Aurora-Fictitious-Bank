@@ -39,6 +39,7 @@ O front só mostra telas e chama a API (`src/api.js`). **Toda regra, dado e segu
 | `GET /spending?mes=YYYY-MM` | | `[{cat,cents}]` soma das saídas por categoria |
 | `POST /pix` | `{chave,nome,banco,cents,msg,cat}` | `{id,data,saldoApos}` |
 | `POST /boleto` | `{codigo}` (47 números) | `{id,data,saldoApos,cents,venc,banco,codigo}`; confere os DVs; erros `INVALID_BOLETO`, `INSUFFICIENT_FUNDS`, `ALREADY_PAID` |
+| `POST /recharge` | `{operadora,numero,cents}` operadora: Vivo, Claro, TIM ou Oi; valores 15, 20, 30, 50 ou 100 reais | `{id,data,saldoApos}` |
 | `GET /savings` | | `[{id,nome,alvo,guardado,mes}]` |
 | `POST /savings` | `{nome,alvo}` | cofrinho |
 | `POST /savings/:id/move` | `{delta}` (+ guarda, − retira) | cofrinho |

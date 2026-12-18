@@ -183,6 +183,25 @@ export async function payBoleto({ codigo }) {
   return { id: `B-AUR-${new Date().getFullYear()}-${String(db.seq).padStart(6, '0')}`, data, saldoApos: saldo - b.cents, ...b }
 }
 
+// ---------- recarga ----------
+export const OPERADORAS = ['Vivo', 'Claro', 'TIM', 'Oi']
+export const VALORES_RECARGA = [1500, 2000, 3000, 5000, 10000]
+export async function rechargePhone({ operadora, numero, cents }) {
+  await wait(); auth()
+  const d = String(numero ?? '').replace(/\D/g, '')
+  if (!OPERADORAS.includes(operadora)) throw new ApiError('INVALID_OPERATOR', 'Escolha a operadora.')
+  if (d.length !== 11 || d[2] !== '9') throw new ApiError('INVALID_PHONE', 'Digite o celular com DDD.')
+  if (!VALORES_RECARGA.includes(cents)) throw new ApiError('INVALID_AMOUNT', 'Escolha um dos valores de recarga.')
+  const db = load()
+  const saldo = saldoDe(db)
+  if (cents > saldo) throw new ApiError('INSUFFICIENT_FUNDS', 'Saldo insuficiente para a recarga.')
+  const data = stamp(new Date())
+  db.seq += 1
+  db.tx.push({ id: 't' + id(), data, nome: 'Recarga ' + operadora, info: 'Recarga de celular', cents: -cents, cat: 'Outros', icon: 'celular', numero: d })
+  save(db)
+  return { id: `R-AUR-${new Date().getFullYear()}-${String(db.seq).padStart(6, '0')}`, data, saldoApos: saldo - cents }
+}
+
 // ---------- cofrinhos ----------
 export async function listCofrinhos() { await wait(); auth(); return load().cofrinhos }
 

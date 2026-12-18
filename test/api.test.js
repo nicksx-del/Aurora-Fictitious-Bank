@@ -89,3 +89,13 @@ test('boleto debita, entra no extrato e não paga duas vezes', async () => {
   await assert.rejects(api.payBoleto({ codigo }), { code: 'ALREADY_PAID' })
   await assert.rejects(api.payBoleto({ codigo: '123' }), { code: 'INVALID_BOLETO' })
 })
+
+test('recarga valida operadora, celular e valor, e debita', async () => {
+  await entrar()
+  const { saldo } = await api.getAccount()
+  await assert.rejects(api.rechargePhone({ operadora: 'X', numero: '11912345678', cents: 2000 }), { code: 'INVALID_OPERATOR' })
+  await assert.rejects(api.rechargePhone({ operadora: 'Vivo', numero: '1191234', cents: 2000 }), { code: 'INVALID_PHONE' })
+  await assert.rejects(api.rechargePhone({ operadora: 'Vivo', numero: '11912345678', cents: 1234 }), { code: 'INVALID_AMOUNT' })
+  const r = await api.rechargePhone({ operadora: 'TIM', numero: '(11) 91234-5678', cents: 2000 })
+  assert.equal(r.saldoApos, saldo - 2000)
+})
