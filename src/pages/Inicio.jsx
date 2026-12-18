@@ -4,7 +4,7 @@ import { useBank } from '../store.jsx'
 import { brl, signed, diaLabel, monthKeyOf } from '../format.js'
 import { LOGO } from '../asset.js'
 import Icon from '../icons.jsx'
-import ThemeToggle from '../components/ThemeToggle.jsx'
+import Sino from '../components/Sino.jsx'
 import Lume from '../components/Lume.jsx'
 import useCount from '../useCount.js'
 import { Saudacao, Stories, useStories, SaldoGrafico, Atalhos, ProximasContas } from '../components/InicioExtras.jsx'
@@ -57,7 +57,7 @@ function Valor({ texto }) {
 }
 
 export default function Inicio() {
-  const { data, ocultar, setOcultar, logout } = useBank()
+  const { data, ocultar, setOcultar } = useBank()
   const { user, saldo, tx, cartoes, cofrinhos } = data
   const stories = useStories({ tx, cofrinhos, ocultar })
   const mes = monthKeyOf(new Date())
@@ -84,9 +84,9 @@ export default function Inicio() {
     <main className="page has-tabs">
       <header className="row gap12">
         <div className="grow"><Saudacao nome={user.nome} reacao={reacao} /></div>
-        <span className="row gap8 mobonly">
-          <ThemeToggle />
-          <button type="button" className="circle glass" onClick={logout} aria-label="Sair da conta"><Icon n="sair" /></button>
+        <span className="row gap8">
+          <Sino />
+          <Link to="/perfil" className="circle glass mobonly" aria-label="Meu perfil"><b style={{ fontSize: 13 }}>{user.nome.slice(0, 2).toUpperCase()}</b></Link>
         </span>
       </header>
 

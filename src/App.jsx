@@ -16,6 +16,7 @@ import Cofrinhos from './pages/Cofrinhos.jsx'
 import Boleto from './pages/Boleto.jsx'
 import Recarga from './pages/Recarga.jsx'
 import Investimentos from './pages/Investimentos.jsx'
+import Perfil from './pages/Perfil.jsx'
 import NaoEncontrado from './pages/NaoEncontrado.jsx'
 
 const ORDEM = ['/', '/extrato', '/pix', '/gastos', '/cartoes', '/cofrinhos']
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/boleto" element={<Boleto />} />
           <Route path="/recarga" element={<Recarga />} />
           <Route path="/investimentos" element={<Investimentos />} />
+          <Route path="/perfil" element={<Perfil />} />
         </Route>
         <Route path="*" element={<NaoEncontrado />} />
       </Routes>

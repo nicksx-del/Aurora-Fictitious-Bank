@@ -16,7 +16,7 @@ export default function Sidebar() {
         {ITENS.map(([to, l, ic]) => <NavLink key={to} to={to} end><Icon n={ic} size={20} />{l}</NavLink>)}
       </nav>
       <div className="rod">
-        <div className="eu"><span className="avatar" aria-hidden="true">{data.user.nome.slice(0, 2).toUpperCase()}</span><span className="stack"><b>{data.user.nome}</b><span className="muted" style={{ fontSize: 12 }}>Conta {data.user.conta}</span></span></div>
+        <NavLink to="/perfil" className="eu" aria-label="Meu perfil"><span className="avatar" aria-hidden="true">{data.user.nome.slice(0, 2).toUpperCase()}</span><span className="stack"><b>{data.user.nome}</b><span className="muted" style={{ fontSize: 12 }}>Conta {data.user.conta}</span></span></NavLink>
         <div className="acoesrod">
           <ThemeToggle className="" label />
           <button type="button" onClick={logout}><Icon n="sair" size={18} />Sair</button>

@@ -1441,3 +1441,16 @@ nav.tabs.v2 .fundo-barra{background:var(--surf)}
 .ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:380px){.inv-item{grid-template-columns:40px 1fr auto}.inv-item .inv-graf{display:none}}
 @media (prefers-reduced-motion:reduce){.inv-var.pisca{animation:none}}
+
+/* notificações */
+.sino{position:relative}
+.sino .badge{position:absolute;top:-2px;right:-2px}
+.notifs{gap:12px;max-height:80vh}
+.notifs ul{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.notif{width:100%;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r-m);background:var(--surf);border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.notif .ic{width:36px;height:36px;border-radius:99px;background:var(--fill);display:grid;place-items:center}
+.notif .muted{font-size:13px}
+.notif .quando{font-size:12px;white-space:nowrap}
+.notif.nao-lido .ic{background:var(--lime);color:var(--limefg)}
+.dl dd .link{display:inline-flex;align-items:center;gap:6px;padding:0;height:auto;min-height:0;margin:0}
+a.eu{color:inherit;text-decoration:none}
